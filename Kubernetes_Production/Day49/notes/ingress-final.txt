@@ -1,0 +1,8 @@
+NAME         READY   STATUS    RESTARTS       AGE     IP           NODE                  NOMINATED NODE   READINESS GATES
+pod/client   1/1     Running   8 (171m ago)   2d16h   10.244.0.3   day49-control-plane   <none>           <none>
+pod/other    1/1     Running   8 (171m ago)   2d16h   10.244.0.5   day49-control-plane   <none>           <none>
+pod/web      1/1     Running   8 (171m ago)   2d16h   10.244.0.7   day49-control-plane   <none>           <none>
+
+NAME                                                  POD-SELECTOR   AGE
+networkpolicy.networking.k8s.io/allow-client-to-web   app=web        39m
+networkpolicy.networking.k8s.io/deny-web-ingress      app=web        45m

@@ -1,0 +1,26 @@
+Name:         allow-client-to-web
+Namespace:    day49-lab
+Created on:   2026-12-18 07:05:03 +0000 UTC
+Labels:       <none>
+Annotations:  <none>
+Spec:
+  PodSelector:     app=web
+  Allowing ingress traffic:
+    To Port: 80/TCP
+    From:
+      PodSelector: app=client
+  Not affecting egress traffic
+  Policy Types: Ingress
+
+
+Name:         deny-web-ingress
+Namespace:    day49-lab
+Created on:   2026-12-18 06:59:17 +0000 UTC
+Labels:       <none>
+Annotations:  <none>
+Spec:
+  PodSelector:     app=web
+  Allowing ingress traffic:
+    <none> (Selected pods are isolated for ingress connectivity)
+  Not affecting egress traffic
+  Policy Types: Ingress

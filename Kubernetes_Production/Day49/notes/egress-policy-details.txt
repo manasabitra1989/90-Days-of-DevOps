@@ -1,0 +1,43 @@
+Name:         allow-client-dns
+Namespace:    day49-egress
+Created on:   2026-12-18 07:32:23 +0000 UTC
+Labels:       <none>
+Annotations:  <none>
+Spec:
+  PodSelector:     app=client
+  Not affecting ingress traffic
+  Allowing egress traffic:
+    To Port: 53/UDP
+    To Port: 53/TCP
+    To:
+      NamespaceSelector: kubernetes.io/metadata.name=kube-system
+      PodSelector: k8s-app=kube-dns
+  Policy Types: Egress
+
+
+Name:         allow-client-web-egress
+Namespace:    day49-egress
+Created on:   2026-12-18 07:33:22 +0000 UTC
+Labels:       <none>
+Annotations:  <none>
+Spec:
+  PodSelector:     app=client
+  Not affecting ingress traffic
+  Allowing egress traffic:
+    To Port: 80/TCP
+    To:
+      PodSelector: app=web
+  Policy Types: Egress
+
+
+Name:         deny-client-egress
+Namespace:    day49-egress
+Created on:   2026-12-18 07:26:32 +0000 UTC
+Labels:       <none>
+Annotations:  <none>
+Spec:
+  PodSelector:     app=client
+  Not affecting ingress traffic
+  Allowing egress traffic:
+    <none> (Selected pods are isolated for egress connectivity)
+  Policy Types: Egress

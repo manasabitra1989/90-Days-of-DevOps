@@ -1,0 +1,18 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"deny-web-ingress","namespace":"day49-lab"},"spec":{"ingress":[],"podSelector":{"matchLabels":{"app":"web"}},"policyTypes":["Ingress"]}}
+  creationTimestamp: "2026-12-15T15:09:34Z"
+  generation: 1
+  name: deny-web-ingress
+  namespace: day49-lab
+  resourceVersion: "2373"
+  uid: 444414b0-42f1-4279-8344-3382a1f9478c
+spec:
+  podSelector:
+    matchLabels:
+      app: web
+  policyTypes:
+  - Ingress

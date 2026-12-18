@@ -1,0 +1,11 @@
+NAME         READY   STATUS    RESTARTS   AGE   IP           NODE                  NOMINATED NODE   READINESS GATES
+pod/client   1/1     Running   0          19m   10.244.0.9   day49-control-plane   <none>           <none>
+pod/web      1/1     Running   0          19m   10.244.0.8   day49-control-plane   <none>           <none>
+
+NAME          TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE   SELECTOR
+service/web   ClusterIP   10.96.251.172   <none>        80/TCP    19m   app=web
+
+NAME                                                      POD-SELECTOR   AGE
+networkpolicy.networking.k8s.io/allow-client-dns          app=client     12m
+networkpolicy.networking.k8s.io/allow-client-web-egress   app=client     11m
+networkpolicy.networking.k8s.io/deny-client-egress        app=client     18m
