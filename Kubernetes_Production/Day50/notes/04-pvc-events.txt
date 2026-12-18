@@ -1,0 +1,19 @@
+LAST SEEN   TYPE      REASON               OBJECT                              MESSAGE
+50m         Normal    Scheduled            pod/crash-demo-7cc56dc6d-2nbgx      Successfully assigned day50-lab/crash-demo-7cc56dc6d-2nbgx to day49-control-plane
+50m         Normal    ScalingReplicaSet    deployment/crash-demo               Scaled up replica set crash-demo-7cc56dc6d from 0 to 1
+50m         Normal    SuccessfulCreate     replicaset/crash-demo-7cc56dc6d     Created pod: crash-demo-7cc56dc6d-2nbgx
+50m         Normal    Pulling              pod/crash-demo-7cc56dc6d-2nbgx      Pulling image "busybox:1.36"
+44m         Normal    Created              pod/crash-demo-7cc56dc6d-2nbgx      Created container: busybox
+50m         Normal    Pulled               pod/crash-demo-7cc56dc6d-2nbgx      Successfully pulled image "busybox:1.36" in 7.552s (7.552s including waiting). Image size: 2217006 bytes.
+44m         Normal    Started              pod/crash-demo-7cc56dc6d-2nbgx      Started container busybox
+44m         Normal    Pulled               pod/crash-demo-7cc56dc6d-2nbgx      Container image "busybox:1.36" already present on machine
+45m         Warning   BackOff              pod/crash-demo-7cc56dc6d-2nbgx      Back-off restarting failed container busybox in pod crash-demo-7cc56dc6d-2nbgx_day50-lab(703b1edc-68eb-4471-9345-fcf35f5d6658)
+41m         Normal    Scheduled            pod/crash-demo-66b79ccf94-pnzrd     Successfully assigned day50-lab/crash-demo-66b79ccf94-pnzrd to day49-control-plane
+41m         Normal    SuccessfulCreate     replicaset/crash-demo-66b79ccf94    Created pod: crash-demo-66b79ccf94-pnzrd
+41m         Normal    Pulled               pod/crash-demo-66b79ccf94-pnzrd     Container image "busybox:1.36" already present on machine
+41m         Normal    ScalingReplicaSet    deployment/crash-demo               Scaled up replica set crash-demo-66b79ccf94 from 0 to 1
+41m         Normal    Started              pod/crash-demo-66b79ccf94-pnzrd     Started container busybox
+41m         Normal    Created              pod/crash-demo-66b79ccf94-pnzrd     Created container: busybox
+41m         Normal    SuccessfulDelete     replicaset/crash-demo-7cc56dc6d     Deleted pod: crash-demo-7cc56dc6d-2nbgx
+41m         Normal    ScalingReplicaSet    deployment/crash-demo               Scaled down replica set crash-demo-7cc56dc6d from 1 to 0
+2s          Warning   ProvisioningFailed   persistentvolumeclaim/pending-pvc   storageclass.storage.k8s.io "day50-missing-storage" not found

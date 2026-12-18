@@ -1,0 +1,14 @@
+Connecting to web-service (10.96.155.247:80)
+  HTTP/1.1 200 OK
+  Server: nginx/1.27.5
+  Date: Fri, 18 Dec 2026 14:14:37 GMT
+  Content-Type: text/html
+  Content-Length: 615
+  Last-Modified: Wed, 16 Apr 2025 12:01:11 GMT
+  Connection: close
+  ETag: "67ff9c07-267"
+  Accept-Ranges: bytes
+  
+saving to '/dev/null'
+null                 100% |********************************|   615  0:00:00 ETA
+'/dev/null' saved

@@ -1,0 +1,29 @@
+DAY 50 - KUBERNETES BREAK AND FIX LAB
+Date: 18 December 2026
+
+Incident 1: ImagePullBackOff
+Root cause: Nonexistent NGINX image tag
+Fix: Updated image to nginx:1.27
+Result: RESOLVED
+
+Incident 2: CrashLoopBackOff
+Root cause: Startup command terminated with exit code 1
+Fix: Patched Deployment startup command
+Result: RESOLVED
+
+Incident 3: Service Selector Mismatch
+Root cause: Service selector did not match Pod labels
+Fix: Updated selector to app=bad-image
+Result: RESOLVED - HTTP 200 OK
+
+Incident 4: PVC Pending
+Root cause: Requested StorageClass does not exist
+Action: Diagnosed and documented recommended remediation
+Result: INVESTIGATION COMPLETED
+
+Final Results:
+4/4 mandatory incidents investigated
+3/3 application incidents resolved
+1/1 storage investigation completed
+No new PersistentVolumes provisioned
+No cloud resources created during this lab

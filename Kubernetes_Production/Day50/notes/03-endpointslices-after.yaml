@@ -1,0 +1,46 @@
+apiVersion: v1
+items:
+- addressType: IPv4
+  apiVersion: discovery.k8s.io/v1
+  endpoints:
+  - addresses:
+    - 10.244.0.12
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: day49-control-plane
+    targetRef:
+      kind: Pod
+      name: bad-image-9bccf8989-2ng76
+      namespace: day50-lab
+      uid: 2ab60fb4-15cd-49b0-a2e5-320a75df723d
+  kind: EndpointSlice
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-18T12:32:43Z"
+    creationTimestamp: "2026-12-18T14:00:09Z"
+    generateName: web-service-
+    generation: 2
+    labels:
+      app: bad-image
+      endpointslice.kubernetes.io/managed-by: endpointslice-controller.k8s.io
+      kubernetes.io/service-name: web-service
+    name: web-service-h8658
+    namespace: day50-lab
+    ownerReferences:
+    - apiVersion: v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Service
+      name: web-service
+      uid: 0af2a7d1-dc45-4163-89b2-0d8737cff578
+    resourceVersion: "92744"
+    uid: 53c8d388-9ce6-40ff-bee5-773b7855ebe1
+  ports:
+  - name: ""
+    port: 80
+    protocol: TCP
+kind: List
+metadata:
+  resourceVersion: ""

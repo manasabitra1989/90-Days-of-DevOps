@@ -1,0 +1,9 @@
+NAME                        READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES       SELECTOR
+deployment.apps/bad-image   1/1     1            1           3m15s   nginx        nginx:1.27   app=bad-image
+
+NAME                                   DESIRED   CURRENT   READY   AGE     CONTAINERS   IMAGES                     SELECTOR
+replicaset.apps/bad-image-54d7b7f997   0         0         0       3m15s   nginx        nginx:tag-does-not-exist   app=bad-image,pod-template-hash=54d7b7f997
+replicaset.apps/bad-image-9bccf8989    1         1         1       53s     nginx        nginx:1.27                 app=bad-image,pod-template-hash=9bccf8989
+
+NAME                            READY   STATUS    RESTARTS   AGE   IP            NODE                  NOMINATED NODE   READINESS GATES
+pod/bad-image-9bccf8989-2ng76   1/1     Running   0          53s   10.244.0.12   day49-control-plane   <none>           <none>

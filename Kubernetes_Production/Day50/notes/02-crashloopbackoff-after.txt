@@ -1,0 +1,13 @@
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES         SELECTOR
+deployment.apps/bad-image    1/1     1            1           79m   nginx        nginx:1.27     app=bad-image
+deployment.apps/crash-demo   1/1     1            1           10m   busybox      busybox:1.36   app=crash-demo
+
+NAME                                    DESIRED   CURRENT   READY   AGE   CONTAINERS   IMAGES                     SELECTOR
+replicaset.apps/bad-image-54d7b7f997    0         0         0       79m   nginx        nginx:tag-does-not-exist   app=bad-image,pod-template-hash=54d7b7f997
+replicaset.apps/bad-image-9bccf8989     1         1         1       76m   nginx        nginx:1.27                 app=bad-image,pod-template-hash=9bccf8989
+replicaset.apps/crash-demo-66b79ccf94   1         1         1       83s   busybox      busybox:1.36               app=crash-demo,pod-template-hash=66b79ccf94
+replicaset.apps/crash-demo-7cc56dc6d    0         0         0       10m   busybox      busybox:1.36               app=crash-demo,pod-template-hash=7cc56dc6d
+
+NAME                              READY   STATUS    RESTARTS   AGE   IP            NODE                  NOMINATED NODE   READINESS GATES
+pod/bad-image-9bccf8989-2ng76     1/1     Running   0          76m   10.244.0.12   day49-control-plane   <none>           <none>
+pod/crash-demo-66b79ccf94-pnzrd   1/1     Running   0          83s   10.244.0.14   day49-control-plane   <none>           <none>

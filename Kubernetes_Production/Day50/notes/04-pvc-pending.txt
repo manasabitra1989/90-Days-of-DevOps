@@ -1,0 +1,16 @@
+Name:          pending-pvc
+Namespace:     day50-lab
+StorageClass:  day50-missing-storage
+Status:        Pending
+Volume:        
+Labels:        <none>
+Annotations:   <none>
+Finalizers:    [kubernetes.io/pvc-protection]
+Capacity:      
+Access Modes:  
+VolumeMode:    Filesystem
+Used By:       <none>
+Events:
+  Type     Reason              Age                  From                         Message
+  ----     ------              ----                 ----                         -------
+  Warning  ProvisioningFailed  3s (x11 over 2m28s)  persistentvolume-controller  storageclass.storage.k8s.io "day50-missing-storage" not found
