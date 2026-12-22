@@ -1,0 +1,3 @@
+project_name = "billing"
+environment  = "preprod"
+message      = "Billing application preproduction configuration"

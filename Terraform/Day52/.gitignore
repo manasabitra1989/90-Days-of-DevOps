@@ -1,0 +1,24 @@
+
+# Terraform provider binaries
+.terraform/
+
+# Terraform state files
+*.tfstate
+*.tfstate.*
+
+# Saved execution plans
+*.tfplan
+
+# Sensitive variable files
+*.tfvars
+*.tfvars.json
+
+# Crash logs
+crash.log
+crash.*.log
+
+# Generated lab files
+/day52-practice.txt
+/billing-*.txt
+/payment-*.txt
+/winter-arc-*.txt

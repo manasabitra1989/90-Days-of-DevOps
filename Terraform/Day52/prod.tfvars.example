@@ -1,0 +1,3 @@
+project_name = "billing"
+environment  = "production"
+message      = "Billing application production configuration"
