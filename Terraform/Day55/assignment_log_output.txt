@@ -1,0 +1,965 @@
+Using username "manu".
+manu@172.27.58.184's password:
+Send automatic password
+Linux Manasa 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27                                                                              00:24:11 UTC 2026 x86_64
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+Last login: Sun Dec 27 07:22:52 2026 from 172.27.48.1
+manu@Manasa:~$ cd ~/90-Days-of-DevOps/Terraform
+
+mkdir -p Day55
+
+cd Day55
+
+pwd
+/home/manu/90-Days-of-DevOps/Terraform/Day55
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ cat > main.tf <<'EOF'
+terraform {
+  required_providers {
+    local = {
+      source  = "hashicorp/local"
+      version = "~> 2.5"
+    }
+  }
+}
+
+resource "local_file" "environment" {
+  filename = "${path.module}/${terraform.workspace}.txt"
+  content  = "This file belongs to ${terraform.workspace}."
+}
+EOF
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ cat > main.tf <<'EOF'
+terraform {
+  required_providers {
+    local = {
+      source  = "hashicorp/local"
+      version = "~> 2.5"
+    }
+  }
+}
+
+resource "local_file" "environment" {
+  filename = "${path.module}/${terraform.workspace}.txt"
+  content  = "This file belongs to ${terraform.workspace}."
+}
+EOF
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ cat > outputs.tf <<'EOF'
+output "active_workspace" {
+  value = terraform.workspace
+}
+
+output "file_path" {
+  value = local_file.environment.filename
+}
+EOF
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ pwd
+
+ls -la
+
+cat main.tf
+
+cat outputs.tf
+/home/manu/90-Days-of-DevOps/Terraform/Day55
+total 16
+drwxrwxr-x 2 manu manu 4096 Dec 28 05:56 .
+drwxrwxr-x 7 manu manu 4096 Dec 28 05:34 ..
+-rw-rw-r-- 1 manu manu  278 Dec 28 05:56 main.tf
+-rw-rw-r-- 1 manu manu  126 Dec 28 05:56 outputs.tf
+terraform {
+  required_providers {
+    local = {
+      source  = "hashicorp/local"
+      version = "~> 2.5"
+    }
+  }
+}
+
+resource "local_file" "environment" {
+  filename = "${path.module}/${terraform.workspace}.txt"
+  content  = "This file belongs to ${terraform.workspace}."
+}
+output "active_workspace" {
+  value = terraform.workspace
+}
+
+output "file_path" {
+  value = local_file.environment.filename
+}
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ terraform init
+Initializing the backend...
+
+Initializing provider plugins...
+- Finding hashicorp/local versions matching "~> 2.5"...
+- Installing hashicorp/local v2.9.1...
+- Installed hashicorp/local v2.9.1 (signed by HashiCorp)
+
+Terraform has created a lock file .terraform.lock.hcl to record the provider
+selections it made above. Include this file in your version control repository
+so that Terraform can guarantee to make the same selections by default when
+you run "terraform init" in the future.
+
+Terraform has been successfully initialized!
+
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ terraform fmt -recursive
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ terraform validate
+Success! The configuration is valid.
+
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ terraform workspace list
+
+terraform workspace show
+* default
+
+default
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ terraform workspace new dev
+Created and switched to workspace "dev"!
+
+You're now on a new, empty workspace. Workspaces isolate their state,
+so if you run "terraform plan" Terraform will not see any existing state
+for this configuration.
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ terraform workspace list
+
+terraform workspace show
+  default
+* dev
+
+dev
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ terraform plan
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # local_file.environment will be created
+  + resource "local_file" "environment" {
+      + content              = "This file belongs to dev."
+      + content_base64sha256 = (known after apply)
+      + content_base64sha512 = (known after apply)
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + directory_permission = "0777"
+      + file_permission      = "0777"
+      + filename             = "./dev.txt"
+      + id                   = (known after apply)
+    }
+
+Plan: 1 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + active_workspace = "dev"
+  + file_path        = "./dev.txt"
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't guarantee to take exactly these actions if you run "terraform apply" now.
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ terraform apply
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # local_file.environment will be created
+  + resource "local_file" "environment" {
+      + content              = "This file belongs to dev."
+      + content_base64sha256 = (known after apply)
+      + content_base64sha512 = (known after apply)
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + directory_permission = "0777"
+      + file_permission      = "0777"
+      + filename             = "./dev.txt"
+      + id                   = (known after apply)
+    }
+
+Plan: 1 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + active_workspace = "dev"
+  + file_path        = "./dev.txt"
+
+Do you want to perform these actions in workspace "dev"?
+  Terraform will perform the actions described above.
+  Only 'yes' will be accepted to approve.
+
+  Enter a value: yes
+
+local_file.environment: Creating...
+local_file.environment: Creation complete after 0s [id=88856adefdc7116e36f721e1dea432f06dbf2ce1]
+
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+active_workspace = "dev"
+file_path = "./dev.txt"
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ ls -l dev.txt
+
+cat dev.txt
+
+echo
+
+terraform output
+
+terraform state list
+
+ls -la terraform.tfstate.d/dev/
+-rwxrwxr-x 1 manu manu 25 Dec 28 06:07 dev.txt
+This file belongs to dev.
+active_workspace = "dev"
+file_path = "./dev.txt"
+local_file.environment
+total 12
+drwxr-xr-x 2 manu manu 4096 Dec 28 06:07 .
+drwxr-xr-x 3 manu manu 4096 Dec 28 06:06 ..
+-rw-rw-r-- 1 manu manu 1799 Dec 28 06:07 terraform.tfstate
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ terraform workspace new test
+
+terraform workspace list
+
+terraform workspace show
+Created and switched to workspace "test"!
+
+You're now on a new, empty workspace. Workspaces isolate their state,
+so if you run "terraform plan" Terraform will not see any existing state
+for this configuration.
+  default
+  dev
+* test
+
+test
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ terraform workspace new test
+
+terraform workspace list
+
+terraform workspace show
+Workspace "test" already exists
+  default
+  dev
+* test
+
+test
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ terraform plan
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # local_file.environment will be created
+  + resource "local_file" "environment" {
+      + content              = "This file belongs to test."
+      + content_base64sha256 = (known after apply)
+      + content_base64sha512 = (known after apply)
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + directory_permission = "0777"
+      + file_permission      = "0777"
+      + filename             = "./test.txt"
+      + id                   = (known after apply)
+    }
+
+Plan: 1 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + active_workspace = "test"
+  + file_path        = "./test.txt"
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't guarantee to take exactly these actions if you run "terraform apply" now.
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ terraform apply
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # local_file.environment will be created
+  + resource "local_file" "environment" {
+      + content              = "This file belongs to test."
+      + content_base64sha256 = (known after apply)
+      + content_base64sha512 = (known after apply)
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + directory_permission = "0777"
+      + file_permission      = "0777"
+      + filename             = "./test.txt"
+      + id                   = (known after apply)
+    }
+
+Plan: 1 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + active_workspace = "test"
+  + file_path        = "./test.txt"
+
+Do you want to perform these actions in workspace "test"?
+  Terraform will perform the actions described above.
+  Only 'yes' will be accepted to approve.
+
+  Enter a value: yes
+
+local_file.environment: Creating...
+local_file.environment: Creation complete after 0s [id=1fb63ec0c51772b3ed84bbc15134bcb1ecb4a384]
+
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+active_workspace = "test"
+file_path = "./test.txt"
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ ls -l dev.txt test.txt
+
+echo "===== DEV ====="
+cat dev.txt
+echo
+
+echo "===== TEST ====="
+cat test.txt
+echo
+
+terraform output
+
+terraform state list
+
+find terraform.tfstate.d -type f
+-rwxrwxr-x 1 manu manu 25 Dec 28 06:07 dev.txt
+-rwxrwxr-x 1 manu manu 26 Dec 28 06:13 test.txt
+===== DEV =====
+This file belongs to dev.
+===== TEST =====
+This file belongs to test.
+active_workspace = "test"
+file_path = "./test.txt"
+local_file.environment
+terraform.tfstate.d/dev/terraform.tfstate
+terraform.tfstate.d/test/terraform.tfstate
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ terraform workspace show
+
+terraform state list
+
+terraform state show local_file.environment
+
+terraform output
+test
+local_file.environment
+# local_file.environment:
+resource "local_file" "environment" {
+    content              = "This file belongs to test."
+    content_base64sha256 = "J7fzfGtpsWyxl2yuzoP99NTWe/Ul/h7GCvUvx5TXubE="
+    content_base64sha512 = "7eEUuqIfrW4Ibi2BsDJpKGRJRNE4ayQvjsdNksr0y3tSeYZunpL3D0IRXWFRF6key8CcgUJ043u9Icygy2dYIQ=="
+    content_md5          = "f230474f82ecd60ef142994e6ae1e537"
+    content_sha1         = "1fb63ec0c51772b3ed84bbc15134bcb1ecb4a384"
+    content_sha256       = "27b7f37c6b69b16cb1976caece83fdf4d4d67bf525fe1ec60af52fc794d7b9b1"
+    content_sha512       = "ede114baa21fad6e086e2d81b0326928644944d1386b242f8ec74d92caf4cb7b5279866e9e92f70f42115d615117a91ecbc09c814274e37bbd21cca0cb675821"
+    directory_permission = "0777"
+    file_permission      = "0777"
+    filename             = "./test.txt"
+    id                   = "1fb63ec0c51772b3ed84bbc15134bcb1ecb4a384"
+}
+active_workspace = "test"
+file_path = "./test.txt"
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ terraform workspace select dev
+
+terraform workspace list
+
+terraform workspace show
+Switched to workspace "dev".
+  default
+* dev
+  test
+
+dev
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ terraform state list
+
+terraform state show local_file.environment
+
+terraform output
+local_file.environment
+# local_file.environment:
+resource "local_file" "environment" {
+    content              = "This file belongs to dev."
+    content_base64sha256 = "kyxHEftzNRGAeUwVv0CqeaFsEVWwkszuya8EyWPihpI="
+    content_base64sha512 = "Y8+J+mLcko2Hf2/QBHxvaAazHKEQj2kDft1xDzG2t+sT6ItNJt1bfDFNyUrJoKroPrbDCZRJqLRZ/QAZ5N6bcw=="
+    content_md5          = "bfb994b04cd12020b9263436e9b273e9"
+    content_sha1         = "88856adefdc7116e36f721e1dea432f06dbf2ce1"
+    content_sha256       = "932c4711fb73351180794c15bf40aa79a16c1155b092cceec9af04c963e28692"
+    content_sha512       = "63cf89fa62dc928d877f6fd0047c6f6806b31ca1108f69037edd710f31b6b7eb13e88b4d26dd5b7c314dc94ac9a0aae83eb6c3099449a8b459fd0019e4de9b73"
+    directory_permission = "0777"
+    file_permission      = "0777"
+    filename             = "./dev.txt"
+    id                   = "88856adefdc7116e36f721e1dea432f06dbf2ce1"
+}
+active_workspace = "dev"
+file_path = "./dev.txt"
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ terraform plan
+
+ls -l dev.txt test.txt
+
+ls -l terraform.tfstate.d/dev/terraform.tfstate
+
+ls -l terraform.tfstate.d/test/terraform.tfstate
+local_file.environment: Refreshing state... [id=88856adefdc7116e36f721e1dea432f06dbf2ce1]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration and found no differences, so no changes are needed.
+-rwxrwxr-x 1 manu manu 25 Dec 28 06:07 dev.txt
+-rwxrwxr-x 1 manu manu 26 Dec 28 06:13 test.txt
+-rw-rw-r-- 1 manu manu 1799 Dec 28 06:07 terraform.tfstate.d/dev/terraform.tfstate
+-rw-rw-r-- 1 manu manu 1803 Dec 28 06:13 terraform.tfstate.d/test/terraform.tfstate
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ chmod 600 terraform.tfstate.d/dev/terraform.tfstate
+
+chmod 600 terraform.tfstate.d/test/terraform.tfstate
+
+ls -l terraform.tfstate.d/*/terraform.tfstate
+-rw------- 1 manu manu 1799 Dec 28 06:07 terraform.tfstate.d/dev/terraform.tfstate
+-rw------- 1 manu manu 1803 Dec 28 06:13 terraform.tfstate.d/test/terraform.tfstate
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ ls -lrta
+total 36
+drwxrwxr-x 7 manu manu 4096 Dec 28 05:34 ..
+-rw-rw-r-- 1 manu manu  278 Dec 28 05:56 main.tf
+-rw-rw-r-- 1 manu manu  126 Dec 28 05:56 outputs.tf
+-rw-r--r-- 1 manu manu 1257 Dec 28 05:58 .terraform.lock.hcl
+drwxr-xr-x 3 manu manu 4096 Dec 28 06:06 .terraform
+-rwxrwxr-x 1 manu manu   25 Dec 28 06:07 dev.txt
+drwxr-xr-x 4 manu manu 4096 Dec 28 06:08 terraform.tfstate.d
+-rwxrwxr-x 1 manu manu   26 Dec 28 06:13 test.txt
+drwxrwxr-x 4 manu manu 4096 Dec 28 06:13 .
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ cat > variables.tf <<'EOF'
+variable "environment_message" {
+  description = "Environment-specific message"
+  type        = string
+}
+EOF
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ cat > main.tf <<'EOF'
+terraform {
+  required_providers {
+    local = {
+      source  = "hashicorp/local"
+      version = "~> 2.5"
+    }
+  }
+}
+
+resource "local_file" "environment" {
+  filename = "${path.module}/${terraform.workspace}.txt"
+  content  = "This file belongs to ${terraform.workspace}.\n${var.environment_message}\n"
+}
+EOF
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ cat > dev.tfvars <<'EOF'
+environment_message = "Billing application - Development environment."
+EOF
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ cat > test.tfvars <<'EOF'
+environment_message = "Billing application - Testing environment."
+EOF
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ terraform fmt -recursive
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ terraform validate
+Success! The configuration is valid.
+
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ ls -l *.tf *.tfvars
+-rw-rw-r-- 1 manu manu  71 Dec 28 07:02 dev.tfvars
+-rw-rw-r-- 1 manu manu 308 Dec 28 07:02 main.tf
+-rw-rw-r-- 1 manu manu 126 Dec 28 05:56 outputs.tf
+-rw-rw-r-- 1 manu manu  67 Dec 28 07:02 test.tfvars
+-rw-rw-r-- 1 manu manu 105 Dec 28 07:01 variables.tf
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ terraform workspace select dev
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ terraform workspace sho
+Usage: terraform [global options] workspace
+
+  new, list, show, select and delete Terraform workspaces.
+
+Subcommands:
+    delete    Delete a workspace
+    list      List Workspaces
+    new       Create a new workspace
+    select    Select a workspace
+    show      Show the name of the current workspace
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ terraform workspace show
+dev
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ terraform plan -var-file=dev.tfvars
+local_file.environment: Refreshing state... [id=88856adefdc7116e36f721e1dea432f06dbf2ce1]
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+-/+ destroy and then create replacement
+
+Terraform will perform the following actions:
+
+  # local_file.environment must be replaced
+-/+ resource "local_file" "environment" {
+      ~ content              = <<-EOT # forces replacement
+            This file belongs to dev.
+          + Billing application - Development environment.
+        EOT
+      ~ content_base64sha256 = "kyxHEftzNRGAeUwVv0CqeaFsEVWwkszuya8EyWPihpI=" -> (known after apply)
+      ~ content_base64sha512 = "Y8+J+mLcko2Hf2/QBHxvaAazHKEQj2kDft1xDzG2t+sT6ItNJt1bfDFNyUrJoKroPrbDCZRJqLRZ/QAZ5N6bcw==" -> (known after apply)
+      ~ content_md5          = "bfb994b04cd12020b9263436e9b273e9" -> (known after apply)
+      ~ content_sha1         = "88856adefdc7116e36f721e1dea432f06dbf2ce1" -> (known after apply)
+      ~ content_sha256       = "932c4711fb73351180794c15bf40aa79a16c1155b092cceec9af04c963e28692" -> (known after apply)
+      ~ content_sha512       = "63cf89fa62dc928d877f6fd0047c6f6806b31ca1108f69037edd710f31b6b7eb13e88b4d26dd5b7c314dc94ac9a0aae83eb6c3099449a8b459fd0019e4de9b73" -> (known after apply)
+      ~ id                   = "88856adefdc7116e36f721e1dea432f06dbf2ce1" -> (known after apply)
+        # (3 unchanged attributes hidden)
+    }
+
+Plan: 1 to add, 0 to change, 1 to destroy.
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't guarantee to take exactly these actions if you run "terraform apply" now.
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ terraform apply -var-file=dev.tfvars
+local_file.environment: Refreshing state... [id=88856adefdc7116e36f721e1dea432f06dbf2ce1]
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+-/+ destroy and then create replacement
+
+Terraform will perform the following actions:
+
+  # local_file.environment must be replaced
+-/+ resource "local_file" "environment" {
+      ~ content              = <<-EOT # forces replacement
+            This file belongs to dev.
+          + Billing application - Development environment.
+        EOT
+      ~ content_base64sha256 = "kyxHEftzNRGAeUwVv0CqeaFsEVWwkszuya8EyWPihpI=" -> (known after apply)
+      ~ content_base64sha512 = "Y8+J+mLcko2Hf2/QBHxvaAazHKEQj2kDft1xDzG2t+sT6ItNJt1bfDFNyUrJoKroPrbDCZRJqLRZ/QAZ5N6bcw==" -> (known after apply)
+      ~ content_md5          = "bfb994b04cd12020b9263436e9b273e9" -> (known after apply)
+      ~ content_sha1         = "88856adefdc7116e36f721e1dea432f06dbf2ce1" -> (known after apply)
+      ~ content_sha256       = "932c4711fb73351180794c15bf40aa79a16c1155b092cceec9af04c963e28692" -> (known after apply)
+      ~ content_sha512       = "63cf89fa62dc928d877f6fd0047c6f6806b31ca1108f69037edd710f31b6b7eb13e88b4d26dd5b7c314dc94ac9a0aae83eb6c3099449a8b459fd0019e4de9b73" -> (known after apply)
+      ~ id                   = "88856adefdc7116e36f721e1dea432f06dbf2ce1" -> (known after apply)
+        # (3 unchanged attributes hidden)
+    }
+
+Plan: 1 to add, 0 to change, 1 to destroy.
+
+Do you want to perform these actions in workspace "dev"?
+  Terraform will perform the actions described above.
+  Only 'yes' will be accepted to approve.
+
+  Enter a value: yes
+
+local_file.environment: Destroying... [id=88856adefdc7116e36f721e1dea432f06dbf2ce1]
+local_file.environment: Destruction complete after 0s
+local_file.environment: Creating...
+local_file.environment: Creation complete after 0s [id=59698aecbc56c1311e4a7ea69a26019f1fc8a6bf]
+
+Apply complete! Resources: 1 added, 0 changed, 1 destroyed.
+
+Outputs:
+
+active_workspace = "dev"
+file_path = "./dev.txt"
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ cat dev.txt
+This file belongs to dev.
+Billing application - Development environment.
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ echo
+
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ cat test.txt
+This file belongs to test.manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ terraform output
+active_workspace = "dev"
+file_path = "./dev.txt"
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ terraform workspace select test
+
+terraform workspace show
+Switched to workspace "test".
+test
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ terraform plan -var-file=test.tfvars
+local_file.environment: Refreshing state... [id=1fb63ec0c51772b3ed84bbc15134bcb1ecb4a384]
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+-/+ destroy and then create replacement
+
+Terraform will perform the following actions:
+
+  # local_file.environment must be replaced
+-/+ resource "local_file" "environment" {
+      ~ content              = <<-EOT # forces replacement
+            This file belongs to test.
+          + Billing application - Testing environment.
+        EOT
+      ~ content_base64sha256 = "J7fzfGtpsWyxl2yuzoP99NTWe/Ul/h7GCvUvx5TXubE=" -> (known after apply)
+      ~ content_base64sha512 = "7eEUuqIfrW4Ibi2BsDJpKGRJRNE4ayQvjsdNksr0y3tSeYZunpL3D0IRXWFRF6key8CcgUJ043u9Icygy2dYIQ==" -> (known after apply)
+      ~ content_md5          = "f230474f82ecd60ef142994e6ae1e537" -> (known after apply)
+      ~ content_sha1         = "1fb63ec0c51772b3ed84bbc15134bcb1ecb4a384" -> (known after apply)
+      ~ content_sha256       = "27b7f37c6b69b16cb1976caece83fdf4d4d67bf525fe1ec60af52fc794d7b9b1" -> (known after apply)
+      ~ content_sha512       = "ede114baa21fad6e086e2d81b0326928644944d1386b242f8ec74d92caf4cb7b5279866e9e92f70f42115d615117a91ecbc09c814274e37bbd21cca0cb675821" -> (known after apply)
+      ~ id                   = "1fb63ec0c51772b3ed84bbc15134bcb1ecb4a384" -> (known after apply)
+        # (3 unchanged attributes hidden)
+    }
+
+Plan: 1 to add, 0 to change, 1 to destroy.
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't guarantee to take exactly these actions if you run "terraform apply" now.
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ terraform apply -var-file=test.tfvars
+local_file.environment: Refreshing state... [id=1fb63ec0c51772b3ed84bbc15134bcb1ecb4a384]
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+-/+ destroy and then create replacement
+
+Terraform will perform the following actions:
+
+  # local_file.environment must be replaced
+-/+ resource "local_file" "environment" {
+      ~ content              = <<-EOT # forces replacement
+            This file belongs to test.
+          + Billing application - Testing environment.
+        EOT
+      ~ content_base64sha256 = "J7fzfGtpsWyxl2yuzoP99NTWe/Ul/h7GCvUvx5TXubE=" -> (known after apply)
+      ~ content_base64sha512 = "7eEUuqIfrW4Ibi2BsDJpKGRJRNE4ayQvjsdNksr0y3tSeYZunpL3D0IRXWFRF6key8CcgUJ043u9Icygy2dYIQ==" -> (known after apply)
+      ~ content_md5          = "f230474f82ecd60ef142994e6ae1e537" -> (known after apply)
+      ~ content_sha1         = "1fb63ec0c51772b3ed84bbc15134bcb1ecb4a384" -> (known after apply)
+      ~ content_sha256       = "27b7f37c6b69b16cb1976caece83fdf4d4d67bf525fe1ec60af52fc794d7b9b1" -> (known after apply)
+      ~ content_sha512       = "ede114baa21fad6e086e2d81b0326928644944d1386b242f8ec74d92caf4cb7b5279866e9e92f70f42115d615117a91ecbc09c814274e37bbd21cca0cb675821" -> (known after apply)
+      ~ id                   = "1fb63ec0c51772b3ed84bbc15134bcb1ecb4a384" -> (known after apply)
+        # (3 unchanged attributes hidden)
+    }
+
+Plan: 1 to add, 0 to change, 1 to destroy.
+
+Do you want to perform these actions in workspace "test"?
+  Terraform will perform the actions described above.
+  Only 'yes' will be accepted to approve.
+
+  Enter a value: yes
+
+local_file.environment: Destroying... [id=1fb63ec0c51772b3ed84bbc15134bcb1ecb4a384]
+local_file.environment: Destruction complete after 0s
+local_file.environment: Creating...
+local_file.environment: Creation complete after 0s [id=1c2d7927559c3218d01cb874095c1ed66fc78dbb]
+
+Apply complete! Resources: 1 added, 0 changed, 1 destroyed.
+
+Outputs:
+
+active_workspace = "test"
+file_path = "./test.txt"
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ echo "===== DEV ENVIRONMENT ====="
+cat dev.txt
+
+echo "===== TEST ENVIRONMENT ====="
+cat test.txt
+
+terraform workspace list
+
+terraform output
+===== DEV ENVIRONMENT =====
+This file belongs to dev.
+Billing application - Development environment.
+===== TEST ENVIRONMENT =====
+This file belongs to test.
+Billing application - Testing environment.
+  default
+  dev
+* test
+
+active_workspace = "test"
+file_path = "./test.txt"
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ terraform workspace select test
+
+terraform plan -var-file=test.tfvars
+
+terraform workspace select dev
+
+terraform plan -var-file=dev.tfvars
+local_file.environment: Refreshing state... [id=1c2d7927559c3218d01cb874095c1ed66fc78dbb]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration and found no differences, so no changes are needed.
+Switched to workspace "dev".
+local_file.environment: Refreshing state... [id=59698aecbc56c1311e4a7ea69a26019f1fc8a6bf]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration and found no differences, so no changes are needed.
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ cat > .gitignore <<'EOF'
+.terraform/
+terraform.tfstate.d/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+!dev.tfvars
+!test.tfvars
+/dev.txt
+/test.txt
+EOF
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ cat .gitignore
+
+git check-ignore -v \
+terraform.tfstate.d/dev/terraform.tfstate \
+terraform.tfstate.d/test/terraform.tfstate \
+dev.txt test.txt .terraform/
+
+git status --short --untracked-files=all
+.terraform/
+terraform.tfstate.d/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+!dev.tfvars
+!test.tfvars
+/dev.txt
+/test.txt
+Terraform/Day55/.gitignore:4:*.tfstate.*        terraform.tfstate.d/dev/terraform.tfstate
+Terraform/Day55/.gitignore:4:*.tfstate.*        terraform.tfstate.d/test/terraform.tfstate
+Terraform/Day55/.gitignore:10:/dev.txt  dev.txt
+Terraform/Day55/.gitignore:11:/test.txt test.txt
+Terraform/Day55/.gitignore:1:.terraform/        .terraform/
+?? .gitignore
+?? .terraform.lock.hcl
+?? dev.tfvars
+?? main.tf
+?? outputs.tf
+?? test.tfvars
+?? variables.tf
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ find terraform.tfstate.d -type f \
+-name '*.tfstate*' -exec chmod 600 {} +
+
+find terraform.tfstate.d -type f -ls
+    82654      4 -rw-------   1 manu     manu         1799 Dec 28 07:03 terraform.tfstate.d/dev/terraform.tfstate.backup
+    82652      4 -rw-------   1 manu     manu         1849 Dec 28 07:03 terraform.tfstate.d/dev/terraform.tfstate
+    82657      4 -rw-------   1 manu     manu         1803 Dec 28 07:20 terraform.tfstate.d/test/terraform.tfstate.backup
+    82655      4 -rw-------   1 manu     manu         1849 Dec 28 07:20 terraform.tfstate.d/test/terraform.tfstate
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ terraform workspace select dev
+
+terraform workspace show
+
+terraform plan -destroy -var-file=dev.tfvars
+dev
+local_file.environment: Refreshing state... [id=59698aecbc56c1311e4a7ea69a26019f1fc8a6bf]
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # local_file.environment will be destroyed
+  - resource "local_file" "environment" {
+      - content              = <<-EOT
+            This file belongs to dev.
+            Billing application - Development environment.
+        EOT -> null
+      - content_base64sha256 = "lKxHnCgB567qG75mVD/jRQoC7qkPJD4b9RK2QqPMmdA=" -> null
+      - content_base64sha512 = "9DNcyS6oULv/+SmCAEyI7S66RmtwZ09Yi+o4v4q1PB7jLdJxv5Kk3ewqAexgjtmh0yz72f0laYEyObQOtoQkVA==" -> null
+      - content_md5          = "cdca1be64dfcc548ec60032e1029b5c7" -> null
+      - content_sha1         = "59698aecbc56c1311e4a7ea69a26019f1fc8a6bf" -> null
+      - content_sha256       = "94ac479c2801e7aeea1bbe66543fe3450a02eea90f243e1bf512b642a3cc99d0" -> null
+      - content_sha512       = "f4335cc92ea850bbfff92982004c88ed2eba466b70674f588bea38bf8ab53c1ee32dd271bf92a4ddec2a01ec608ed9a1d32cfbd9fd2569813239b40eb6842454" -> null
+      - directory_permission = "0777" -> null
+      - file_permission      = "0777" -> null
+      - filename             = "./dev.txt" -> null
+      - id                   = "59698aecbc56c1311e4a7ea69a26019f1fc8a6bf" -> null
+    }
+
+Plan: 0 to add, 0 to change, 1 to destroy.
+
+Changes to Outputs:
+  - active_workspace = "dev" -> null
+  - file_path        = "./dev.txt" -> null
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't guarantee to take exactly these actions if you run "terraform apply" now.
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ terraform destroy -var-file=dev.tfvars
+local_file.environment: Refreshing state... [id=59698aecbc56c1311e4a7ea69a26019f1fc8a6bf]
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # local_file.environment will be destroyed
+  - resource "local_file" "environment" {
+      - content              = <<-EOT
+            This file belongs to dev.
+            Billing application - Development environment.
+        EOT -> null
+      - content_base64sha256 = "lKxHnCgB567qG75mVD/jRQoC7qkPJD4b9RK2QqPMmdA=" -> null
+      - content_base64sha512 = "9DNcyS6oULv/+SmCAEyI7S66RmtwZ09Yi+o4v4q1PB7jLdJxv5Kk3ewqAexgjtmh0yz72f0laYEyObQOtoQkVA==" -> null
+      - content_md5          = "cdca1be64dfcc548ec60032e1029b5c7" -> null
+      - content_sha1         = "59698aecbc56c1311e4a7ea69a26019f1fc8a6bf" -> null
+      - content_sha256       = "94ac479c2801e7aeea1bbe66543fe3450a02eea90f243e1bf512b642a3cc99d0" -> null
+      - content_sha512       = "f4335cc92ea850bbfff92982004c88ed2eba466b70674f588bea38bf8ab53c1ee32dd271bf92a4ddec2a01ec608ed9a1d32cfbd9fd2569813239b40eb6842454" -> null
+      - directory_permission = "0777" -> null
+      - file_permission      = "0777" -> null
+      - filename             = "./dev.txt" -> null
+      - id                   = "59698aecbc56c1311e4a7ea69a26019f1fc8a6bf" -> null
+    }
+
+Plan: 0 to add, 0 to change, 1 to destroy.
+
+Changes to Outputs:
+  - active_workspace = "dev" -> null
+  - file_path        = "./dev.txt" -> null
+
+Do you really want to destroy all resources in workspace "dev"?
+  Terraform will destroy all your managed infrastructure, as shown above.
+  There is no undo. Only 'yes' will be accepted to confirm.
+
+  Enter a value: yes
+
+local_file.environment: Destroying... [id=59698aecbc56c1311e4a7ea69a26019f1fc8a6bf]
+local_file.environment: Destruction complete after 0s
+
+Destroy complete! Resources: 1 destroyed.
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ terraform state list
+
+test ! -e dev.txt && echo "Dev cleanup successful"
+
+ls -l test.txt
+Dev cleanup successful
+-rwxrwxr-x 1 manu manu 70 Dec 28 07:20 test.txt
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ terraform workspace select test
+
+terraform workspace show
+
+terraform plan -destroy -var-file=test.tfvars
+Switched to workspace "test".
+test
+local_file.environment: Refreshing state... [id=1c2d7927559c3218d01cb874095c1ed66fc78dbb]
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # local_file.environment will be destroyed
+  - resource "local_file" "environment" {
+      - content              = <<-EOT
+            This file belongs to test.
+            Billing application - Testing environment.
+        EOT -> null
+      - content_base64sha256 = "qE4xIqAWqkYrt0AwqldzdclYW2niyj9jNXCxoe5kmCQ=" -> null
+      - content_base64sha512 = "K64dY3SftcFasAhECGnmN5AlL+eBaa+GSgbiiPrtFQgOCqMtRGmwj/dD1wXD03eQjA7GYhr3Q7tbDBb/6Nu8wg==" -> null
+      - content_md5          = "43535b4156723db02697a03e7f7c4331" -> null
+      - content_sha1         = "1c2d7927559c3218d01cb874095c1ed66fc78dbb" -> null
+      - content_sha256       = "a84e3122a016aa462bb74030aa577375c9585b69e2ca3f633570b1a1ee649824" -> null
+      - content_sha512       = "2bae1d63749fb5c15ab008440869e63790252fe78169af864a06e288faed15080e0aa32d4469b08ff743d705c3d377908c0ec6621af743bb5b0c16ffe8dbbcc2" -> null
+      - directory_permission = "0777" -> null
+      - file_permission      = "0777" -> null
+      - filename             = "./test.txt" -> null
+      - id                   = "1c2d7927559c3218d01cb874095c1ed66fc78dbb" -> null
+    }
+
+Plan: 0 to add, 0 to change, 1 to destroy.
+
+Changes to Outputs:
+  - active_workspace = "test" -> null
+  - file_path        = "./test.txt" -> null
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't guarantee to take exactly these actions if you run "terraform apply" now.
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ terraform destroy -var-file=test.tfvars
+local_file.environment: Refreshing state... [id=1c2d7927559c3218d01cb874095c1ed66fc78dbb]
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # local_file.environment will be destroyed
+  - resource "local_file" "environment" {
+      - content              = <<-EOT
+            This file belongs to test.
+            Billing application - Testing environment.
+        EOT -> null
+      - content_base64sha256 = "qE4xIqAWqkYrt0AwqldzdclYW2niyj9jNXCxoe5kmCQ=" -> null
+      - content_base64sha512 = "K64dY3SftcFasAhECGnmN5AlL+eBaa+GSgbiiPrtFQgOCqMtRGmwj/dD1wXD03eQjA7GYhr3Q7tbDBb/6Nu8wg==" -> null
+      - content_md5          = "43535b4156723db02697a03e7f7c4331" -> null
+      - content_sha1         = "1c2d7927559c3218d01cb874095c1ed66fc78dbb" -> null
+      - content_sha256       = "a84e3122a016aa462bb74030aa577375c9585b69e2ca3f633570b1a1ee649824" -> null
+      - content_sha512       = "2bae1d63749fb5c15ab008440869e63790252fe78169af864a06e288faed15080e0aa32d4469b08ff743d705c3d377908c0ec6621af743bb5b0c16ffe8dbbcc2" -> null
+      - directory_permission = "0777" -> null
+      - file_permission      = "0777" -> null
+      - filename             = "./test.txt" -> null
+      - id                   = "1c2d7927559c3218d01cb874095c1ed66fc78dbb" -> null
+    }
+
+Plan: 0 to add, 0 to change, 1 to destroy.
+
+Changes to Outputs:
+  - active_workspace = "test" -> null
+  - file_path        = "./test.txt" -> null
+
+Do you really want to destroy all resources in workspace "test"?
+  Terraform will destroy all your managed infrastructure, as shown above.
+  There is no undo. Only 'yes' will be accepted to confirm.
+
+  Enter a value: yes
+
+local_file.environment: Destroying... [id=1c2d7927559c3218d01cb874095c1ed66fc78dbb]
+local_file.environment: Destruction complete after 0s
+
+Destroy complete! Resources: 1 destroyed.
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ terraform state list
+
+test ! -e test.txt && echo "Test cleanup successful"
+Test cleanup successful
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ terraform workspace select default
+
+terraform workspace delete dev
+
+terraform workspace delete test
+
+terraform workspace list
+
+terraform workspace show
+Switched to workspace "default".
+Deleted workspace "dev"!
+Deleted workspace "test"!
+* default
+
+default
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day55$ ls -la
+
+find terraform.tfstate.d -type f
+
+git status --short --untracked-files=all
+total 44
+drwxrwxr-x 4 manu manu 4096 Dec 28 07:40 .
+drwxrwxr-x 7 manu manu 4096 Dec 28 05:34 ..
+-rw-rw-r-- 1 manu manu   71 Dec 28 07:02 dev.tfvars
+-rw-rw-r-- 1 manu manu  131 Dec 28 07:38 .gitignore
+-rw-rw-r-- 1 manu manu  308 Dec 28 07:02 main.tf
+-rw-rw-r-- 1 manu manu  126 Dec 28 05:56 outputs.tf
+drwxr-xr-x 3 manu manu 4096 Dec 28 06:06 .terraform
+-rw-r--r-- 1 manu manu 1257 Dec 28 05:58 .terraform.lock.hcl
+drwxr-xr-x 2 manu manu 4096 Dec 28 07:43 terraform.tfstate.d
+-rw-rw-r-- 1 manu manu   67 Dec 28 07:02 test.tfvars
+-rw-rw-r-- 1 manu manu  105 Dec 28 07:01 variables.tf
+?? .gitignore
+?? .terraform.lock.hcl
+?? dev.tfvars
+?? main.tf
+?? outputs.tf
+?? test.tfvars
+?? variables.tf
+

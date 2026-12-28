@@ -1,0 +1,11 @@
+.terraform/
+terraform.tfstate.d/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+!dev.tfvars
+!test.tfvars
+/dev.txt
+/test.txt
