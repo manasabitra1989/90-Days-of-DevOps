@@ -1,0 +1,19 @@
+# Terraform provider binaries
+.terraform/
+
+# Terraform state and backups
+*.tfstate
+*.tfstate.*
+
+# Saved execution plans
+*.tfplan
+
+# Variable files potentially containing secrets
+*.tfvars
+*.tfvars.json
+
+# Generated environment files
+/dev.txt
+/test.txt
+/prod.txt
+/uat.txt
