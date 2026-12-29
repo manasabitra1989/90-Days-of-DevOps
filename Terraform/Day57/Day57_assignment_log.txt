@@ -1,0 +1,734 @@
+manu@Manasa:~/90-Days-of-DevOps/Terraform$ cd ~/90-Days-of-DevOps/Terraform
+
+mkdir -p Day57
+
+cd Day57
+
+pwd
+
+terraform version
+/home/manu/90-Days-of-DevOps/Terraform/Day57
+Terraform v1.17.3
+on linux_amd64
+
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day57$ cat > main.tf <<'EOF'
+terraform {
+  required_providers {
+    local = {
+      source  = "hashicorp/local"
+      version = "~> 2.5"
+    }
+  }
+}
+
+variable "environments" {
+  type = map(string)
+
+  default = {
+    dev  = "Development environment"
+    test = "Testing environment"
+    prod = "Production environment"
+  }
+}
+
+resource "local_file" "environment" {
+  for_each = var.environments
+
+  filename = "${path.module}/${each.key}.txt"
+  content  = "${upper(each.key)}: ${each.value}"
+}
+EOF
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day57$ pwd
+
+ls -la
+
+cat main.tf
+/home/manu/90-Days-of-DevOps/Terraform/Day57
+total 12
+drwxrwxr-x 2 manu manu 4096 Dec 29 13:44 .
+drwxrwxr-x 9 manu manu 4096 Dec 29 13:44 ..
+-rw-rw-r-- 1 manu manu  462 Dec 29 13:44 main.tf
+terraform {
+  required_providers {
+    local = {
+      source  = "hashicorp/local"
+      version = "~> 2.5"
+    }
+  }
+}
+
+variable "environments" {
+  type = map(string)
+
+  default = {
+    dev  = "Development environment"
+    test = "Testing environment"
+    prod = "Production environment"
+  }
+}
+
+resource "local_file" "environment" {
+  for_each = var.environments
+
+  filename = "${path.module}/${each.key}.txt"
+  content  = "${upper(each.key)}: ${each.value}"
+}
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day57$ terraform init
+
+terraform fmt -recursive
+
+terraform validate
+Initializing the backend...
+
+Initializing provider plugins...
+- Finding hashicorp/local versions matching "~> 2.5"...
+- Installing hashicorp/local v2.9.1...
+- Installed hashicorp/local v2.9.1 (signed by HashiCorp)
+
+Terraform has created a lock file .terraform.lock.hcl to record the provider
+selections it made above. Include this file in your version control repository
+so that Terraform can guarantee to make the same selections by default when
+you run "terraform init" in the future.
+
+Terraform has been successfully initialized!
+
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+Success! The configuration is valid.
+
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day57$ terraform console
+> length(["dev", "test", "prod"])
+3
+> upper("winter arc")
+"WINTER ARC"
+> join(", ", ["dev", "test", "prod"])
+"dev, test, prod"
+> [for name in ["dev", "test", "prod"] : upper(name)]
+[
+  "DEV",
+  "TEST",
+  "PROD",
+]
+> lookup({dev="small", prod="large"}, "test", "medium")
+"medium"
+> var.environments
+tomap({
+  "dev" = "Development environment"
+  "prod" = "Production environment"
+  "test" = "Testing environment"
+})
+> length(var.environments)
+3
+>
+
+> keys(var.environments)
+tolist([
+  "dev",
+  "prod",
+  "test",
+])
+>
+
+> values(var.environments)
+tolist([
+  "Development environment",
+  "Production environment",
+  "Testing environment",
+])
+>
+
+> var.environments["prod"]
+"Production environment"
+>
+
+> lower("PRODUCTION")
+"production"
+>
+
+> join(", ", keys(var.environments))
+"dev, prod, test"
+> "prod" == "prod" ? "Production" : "Non-Production"
+"Production"
+> "dev" == "prod" ? "Production" : "Non-Production"
+"Non-Production"
+> [for name in keys(var.environments) : upper(name)]
+[
+  "DEV",
+  "PROD",
+  "TEST",
+]
+> split("-", "billing-prod-01")
+tolist([
+  "billing",
+  "prod",
+  "01",
+])
+>
+
+> replace("billing-dev", "dev", "prod")
+"billing-prod"
+>
+
+> format("server-%02d", 1)
+"server-01"
+>
+
+> file("${path.module}/main.tf")
+<<EOT
+terraform {
+  required_providers {
+    local = {
+      source  = "hashicorp/local"
+      version = "~> 2.5"
+    }
+  }
+}
+
+variable "environments" {
+  type = map(string)
+
+  default = {
+    dev  = "Development environment"
+    test = "Testing environment"
+    prod = "Production environment"
+  }
+}
+
+resource "local_file" "environment" {
+  for_each = var.environments
+
+  filename = "${path.module}/${each.key}.txt"
+  content  = "${upper(each.key)}: ${each.value}"
+}
+
+EOT
+>
+
+> try(var.environments["uat"], "Not configured")
+"Not configured"
+>
+
+> coalesce(null, "", "default")
+"default"
+> ^C
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day57$ cd ~/90-Days-of-DevOps/Terraform/Day57
+
+terraform plan
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # local_file.environment["dev"] will be created
+  + resource "local_file" "environment" {
+      + content              = "DEV: Development environment"
+      + content_base64sha256 = (known after apply)
+      + content_base64sha512 = (known after apply)
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + directory_permission = "0777"
+      + file_permission      = "0777"
+      + filename             = "./dev.txt"
+      + id                   = (known after apply)
+    }
+
+  # local_file.environment["prod"] will be created
+  + resource "local_file" "environment" {
+      + content              = "PROD: Production environment"
+      + content_base64sha256 = (known after apply)
+      + content_base64sha512 = (known after apply)
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + directory_permission = "0777"
+      + file_permission      = "0777"
+      + filename             = "./prod.txt"
+      + id                   = (known after apply)
+    }
+
+  # local_file.environment["test"] will be created
+  + resource "local_file" "environment" {
+      + content              = "TEST: Testing environment"
+      + content_base64sha256 = (known after apply)
+      + content_base64sha512 = (known after apply)
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + directory_permission = "0777"
+      + file_permission      = "0777"
+      + filename             = "./test.txt"
+      + id                   = (known after apply)
+    }
+
+Plan: 3 to add, 0 to change, 0 to destroy.
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't guarantee to take exactly these actions if you run "terraform apply" now.
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day57$ terraform apply
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # local_file.environment["dev"] will be created
+  + resource "local_file" "environment" {
+      + content              = "DEV: Development environment"
+      + content_base64sha256 = (known after apply)
+      + content_base64sha512 = (known after apply)
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + directory_permission = "0777"
+      + file_permission      = "0777"
+      + filename             = "./dev.txt"
+      + id                   = (known after apply)
+    }
+
+  # local_file.environment["prod"] will be created
+  + resource "local_file" "environment" {
+      + content              = "PROD: Production environment"
+      + content_base64sha256 = (known after apply)
+      + content_base64sha512 = (known after apply)
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + directory_permission = "0777"
+      + file_permission      = "0777"
+      + filename             = "./prod.txt"
+      + id                   = (known after apply)
+    }
+
+  # local_file.environment["test"] will be created
+  + resource "local_file" "environment" {
+      + content              = "TEST: Testing environment"
+      + content_base64sha256 = (known after apply)
+      + content_base64sha512 = (known after apply)
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + directory_permission = "0777"
+      + file_permission      = "0777"
+      + filename             = "./test.txt"
+      + id                   = (known after apply)
+    }
+
+Plan: 3 to add, 0 to change, 0 to destroy.
+
+Do you want to perform these actions?
+  Terraform will perform the actions described above.
+  Only 'yes' will be accepted to approve.
+
+  Enter a value: yes
+
+local_file.environment["dev"]: Creating...
+local_file.environment["prod"]: Creating...
+local_file.environment["test"]: Creating...
+local_file.environment["dev"]: Creation complete after 0s [id=0186a6534580084f601435fa7f537b246120f27f]
+local_file.environment["test"]: Creation complete after 0s [id=bf5a3e7ad056b30acea04dbb42fe5248cc6c5372]
+local_file.environment["prod"]: Creation complete after 0s [id=870759b6f5148206247a9a2667eee4fea17bdc23]
+
+Apply complete! Resources: 3 added, 0 changed, 0 destroyed.
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day57$ ls -l *.txt
+-rwxrwxr-x 1 manu manu 28 Dec 29 14:30 dev.txt
+-rwxrwxr-x 1 manu manu 28 Dec 29 14:30 prod.txt
+-rwxrwxr-x 1 manu manu 25 Dec 29 14:30 test.txt
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day57$ cat dev.txt
+echo
+
+cat test.txt
+echo
+
+cat prod.txt
+echo
+DEV: Development environment
+TEST: Testing environment
+PROD: Production environment
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day57$ terraform state list
+local_file.environment["dev"]
+local_file.environment["prod"]
+local_file.environment["test"]
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day57$ terraform state show 'local_file.environment["prod"]'
+# local_file.environment["prod"]:
+resource "local_file" "environment" {
+    content              = "PROD: Production environment"
+    content_base64sha256 = "QlTkoVK2c8GOxcXtmTE/Vx289uicrugWj9CjmAwImjQ="
+    content_base64sha512 = "vjiZqEoy9rZoYQi19qnpPdxySxapzeutGj7e9+ldkZMvw67nAq9Sjz6G9A/jlWxk6GKVrub4D2IJts2WRpJM1w=="
+    content_md5          = "d01da3a6d936e3e7e830bf61ec277a8e"
+    content_sha1         = "870759b6f5148206247a9a2667eee4fea17bdc23"
+    content_sha256       = "4254e4a152b673c18ec5c5ed99313f571dbcf6e89caee8168fd0a3980c089a34"
+    content_sha512       = "be3899a84a32f6b6686108b5f6a9e93ddc724b16a9cdebad1a3edef7e95d91932fc3aee702af528f3e86f40fe3956c64e86295aee6f80f6209b6cd9646924cd7"
+    directory_permission = "0777"
+    file_permission      = "0777"
+    filename             = "./prod.txt"
+    id                   = "870759b6f5148206247a9a2667eee4fea17bdc23"
+}
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day57$ terraform plan
+local_file.environment["dev"]: Refreshing state... [id=0186a6534580084f601435fa7f537b246120f27f]
+local_file.environment["prod"]: Refreshing state... [id=870759b6f5148206247a9a2667eee4fea17bdc23]
+local_file.environment["test"]: Refreshing state... [id=bf5a3e7ad056b30acea04dbb42fe5248cc6c5372]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration and found no differences, so no changes are needed.
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day57$ cat > main.tf <<'EOF'
+terraform {
+  required_providers {
+    local = {
+      source  = "hashicorp/local"
+      version = "~> 2.5"
+    }
+  }
+}
+
+variable "environments" {
+  type = map(string)
+
+  default = {
+    dev  = "Development environment - Version 2"
+    uat  = "User Acceptance Testing environment"
+    prod = "Production environment"
+  }
+}
+
+resource "local_file" "environment" {
+  for_each = var.environments
+
+  filename = "${path.module}/${each.key}.txt"
+  content  = "${upper(each.key)}: ${each.value}"
+}
+EOF
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day57$ terraform fmt -recursive
+
+terraform validate
+
+terraform plan
+Success! The configuration is valid.
+
+local_file.environment["dev"]: Refreshing state... [id=0186a6534580084f601435fa7f537b246120f27f]
+local_file.environment["prod"]: Refreshing state... [id=870759b6f5148206247a9a2667eee4fea17bdc23]
+local_file.environment["test"]: Refreshing state... [id=bf5a3e7ad056b30acea04dbb42fe5248cc6c5372]
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+  + create
+  - destroy
+-/+ destroy and then create replacement
+
+Terraform will perform the following actions:
+
+  # local_file.environment["dev"] must be replaced
+-/+ resource "local_file" "environment" {
+      ~ content              = "DEV: Development environment" -> "DEV: Development environment - Version 2" # forces replacement
+      ~ content_base64sha256 = "AmHcVFEKvmiM/bqLiMDBlXeZKqweVuBHEm+Lfg4H/bY=" -> (known after apply)
+      ~ content_base64sha512 = "/y/kHOoKIzn8LhOZEPjXWG1U2N9+Onj7p7Ewb0zKt0bCFgznrB80Yh9VNlViIvSow7TU1vzauePmBWf1joDhLA==" -> (known after apply)
+      ~ content_md5          = "caff11722ad2b5ff71856368c748c15b" -> (known after apply)
+      ~ content_sha1         = "0186a6534580084f601435fa7f537b246120f27f" -> (known after apply)
+      ~ content_sha256       = "0261dc54510abe688cfdba8b88c0c19577992aac1e56e047126f8b7e0e07fdb6" -> (known after apply)
+      ~ content_sha512       = "ff2fe41cea0a2339fc2e139910f8d7586d54d8df7e3a78fba7b1306f4ccab746c2160ce7ac1f34621f5536556222f4a8c3b4d4d6fcdab9e3e60567f58e80e12c" -> (known after apply)
+      ~ id                   = "0186a6534580084f601435fa7f537b246120f27f" -> (known after apply)
+        # (3 unchanged attributes hidden)
+    }
+
+  # local_file.environment["test"] will be destroyed
+  # (because key ["test"] is not in for_each map)
+  - resource "local_file" "environment" {
+      - content              = "TEST: Testing environment" -> null
+      - content_base64sha256 = "ADYqUprGO5Ic5fKNK0w6wN32H7PoINj3zPASEsduRXw=" -> null
+      - content_base64sha512 = "r7zEEzH/rrhldC2EHbwnaT/zQRqyO6+kwumV0CIp4ZXC9atzB0SUaS52y2FBuQXuJKMxaG/QqpeG93UWSYdVyw==" -> null
+      - content_md5          = "291dba70b13d564a7df0dd8c59901588" -> null
+      - content_sha1         = "bf5a3e7ad056b30acea04dbb42fe5248cc6c5372" -> null
+      - content_sha256       = "00362a529ac63b921ce5f28d2b4c3ac0ddf61fb3e820d8f7ccf01212c76e457c" -> null
+      - content_sha512       = "afbcc41331ffaeb865742d841dbc27693ff3411ab23bafa4c2e995d02229e195c2f5ab73074494692e76cb6141b905ee24a331686fd0aa9786f77516498755cb" -> null
+      - directory_permission = "0777" -> null
+      - file_permission      = "0777" -> null
+      - filename             = "./test.txt" -> null
+      - id                   = "bf5a3e7ad056b30acea04dbb42fe5248cc6c5372" -> null
+    }
+
+  # local_file.environment["uat"] will be created
+  + resource "local_file" "environment" {
+      + content              = "UAT: User Acceptance Testing environment"
+      + content_base64sha256 = (known after apply)
+      + content_base64sha512 = (known after apply)
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + directory_permission = "0777"
+      + file_permission      = "0777"
+      + filename             = "./uat.txt"
+      + id                   = (known after apply)
+    }
+
+Plan: 2 to add, 0 to change, 2 to destroy.
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't guarantee to take exactly these actions if you run "terraform apply" now.
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day57$ terraform apply
+local_file.environment["prod"]: Refreshing state... [id=870759b6f5148206247a9a2667eee4fea17bdc23]
+local_file.environment["dev"]: Refreshing state... [id=0186a6534580084f601435fa7f537b246120f27f]
+local_file.environment["test"]: Refreshing state... [id=bf5a3e7ad056b30acea04dbb42fe5248cc6c5372]
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+  + create
+  - destroy
+-/+ destroy and then create replacement
+
+Terraform will perform the following actions:
+
+  # local_file.environment["dev"] must be replaced
+-/+ resource "local_file" "environment" {
+      ~ content              = "DEV: Development environment" -> "DEV: Development environment - Version 2" # forces replacement
+      ~ content_base64sha256 = "AmHcVFEKvmiM/bqLiMDBlXeZKqweVuBHEm+Lfg4H/bY=" -> (known after apply)
+      ~ content_base64sha512 = "/y/kHOoKIzn8LhOZEPjXWG1U2N9+Onj7p7Ewb0zKt0bCFgznrB80Yh9VNlViIvSow7TU1vzauePmBWf1joDhLA==" -> (known after apply)
+      ~ content_md5          = "caff11722ad2b5ff71856368c748c15b" -> (known after apply)
+      ~ content_sha1         = "0186a6534580084f601435fa7f537b246120f27f" -> (known after apply)
+      ~ content_sha256       = "0261dc54510abe688cfdba8b88c0c19577992aac1e56e047126f8b7e0e07fdb6" -> (known after apply)
+      ~ content_sha512       = "ff2fe41cea0a2339fc2e139910f8d7586d54d8df7e3a78fba7b1306f4ccab746c2160ce7ac1f34621f5536556222f4a8c3b4d4d6fcdab9e3e60567f58e80e12c" -> (known after apply)
+      ~ id                   = "0186a6534580084f601435fa7f537b246120f27f" -> (known after apply)
+        # (3 unchanged attributes hidden)
+    }
+
+  # local_file.environment["test"] will be destroyed
+  # (because key ["test"] is not in for_each map)
+  - resource "local_file" "environment" {
+      - content              = "TEST: Testing environment" -> null
+      - content_base64sha256 = "ADYqUprGO5Ic5fKNK0w6wN32H7PoINj3zPASEsduRXw=" -> null
+      - content_base64sha512 = "r7zEEzH/rrhldC2EHbwnaT/zQRqyO6+kwumV0CIp4ZXC9atzB0SUaS52y2FBuQXuJKMxaG/QqpeG93UWSYdVyw==" -> null
+      - content_md5          = "291dba70b13d564a7df0dd8c59901588" -> null
+      - content_sha1         = "bf5a3e7ad056b30acea04dbb42fe5248cc6c5372" -> null
+      - content_sha256       = "00362a529ac63b921ce5f28d2b4c3ac0ddf61fb3e820d8f7ccf01212c76e457c" -> null
+      - content_sha512       = "afbcc41331ffaeb865742d841dbc27693ff3411ab23bafa4c2e995d02229e195c2f5ab73074494692e76cb6141b905ee24a331686fd0aa9786f77516498755cb" -> null
+      - directory_permission = "0777" -> null
+      - file_permission      = "0777" -> null
+      - filename             = "./test.txt" -> null
+      - id                   = "bf5a3e7ad056b30acea04dbb42fe5248cc6c5372" -> null
+    }
+
+  # local_file.environment["uat"] will be created
+  + resource "local_file" "environment" {
+      + content              = "UAT: User Acceptance Testing environment"
+      + content_base64sha256 = (known after apply)
+      + content_base64sha512 = (known after apply)
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + directory_permission = "0777"
+      + file_permission      = "0777"
+      + filename             = "./uat.txt"
+      + id                   = (known after apply)
+    }
+
+Plan: 2 to add, 0 to change, 2 to destroy.
+
+Do you want to perform these actions?
+  Terraform will perform the actions described above.
+  Only 'yes' will be accepted to approve.
+
+  Enter a value: yes
+
+local_file.environment["test"]: Destroying... [id=bf5a3e7ad056b30acea04dbb42fe5248cc6c5372]
+local_file.environment["dev"]: Destroying... [id=0186a6534580084f601435fa7f537b246120f27f]
+local_file.environment["dev"]: Destruction complete after 0s
+local_file.environment["uat"]: Creating...
+local_file.environment["test"]: Destruction complete after 0s
+local_file.environment["uat"]: Creation complete after 0s [id=21f8a17bea7da789bb789a1abc6b72ffdcc177a2]
+local_file.environment["dev"]: Creating...
+local_file.environment["dev"]: Creation complete after 0s [id=f4526628b2ceaf180c4f221741efd0e0dd2d8249]
+
+Apply complete! Resources: 2 added, 0 changed, 2 destroyed.
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day57$ ls -l *.txt
+
+cat dev.txt
+echo
+
+cat uat.txt
+echo
+
+cat prod.txt
+echo
+-rwxrwxr-x 1 manu manu 40 Dec 29 14:34 dev.txt
+-rwxrwxr-x 1 manu manu 28 Dec 29 14:30 prod.txt
+-rwxrwxr-x 1 manu manu 40 Dec 29 14:34 uat.txt
+DEV: Development environment - Version 2
+UAT: User Acceptance Testing environment
+PROD: Production environment
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day57$ test ! -e test.txt && echo "TEST file successfully removed"
+TEST file successfully removed
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day57$ terraform state list
+local_file.environment["dev"]
+local_file.environment["prod"]
+local_file.environment["uat"]
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day57$ terraform state show 'local_file.environment["prod"]'
+# local_file.environment["prod"]:
+resource "local_file" "environment" {
+    content              = "PROD: Production environment"
+    content_base64sha256 = "QlTkoVK2c8GOxcXtmTE/Vx289uicrugWj9CjmAwImjQ="
+    content_base64sha512 = "vjiZqEoy9rZoYQi19qnpPdxySxapzeutGj7e9+ldkZMvw67nAq9Sjz6G9A/jlWxk6GKVrub4D2IJts2WRpJM1w=="
+    content_md5          = "d01da3a6d936e3e7e830bf61ec277a8e"
+    content_sha1         = "870759b6f5148206247a9a2667eee4fea17bdc23"
+    content_sha256       = "4254e4a152b673c18ec5c5ed99313f571dbcf6e89caee8168fd0a3980c089a34"
+    content_sha512       = "be3899a84a32f6b6686108b5f6a9e93ddc724b16a9cdebad1a3edef7e95d91932fc3aee702af528f3e86f40fe3956c64e86295aee6f80f6209b6cd9646924cd7"
+    directory_permission = "0777"
+    file_permission      = "0777"
+    filename             = "./prod.txt"
+    id                   = "870759b6f5148206247a9a2667eee4fea17bdc23"
+}
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day57$ terraform plan
+local_file.environment["dev"]: Refreshing state... [id=f4526628b2ceaf180c4f221741efd0e0dd2d8249]
+local_file.environment["prod"]: Refreshing state... [id=870759b6f5148206247a9a2667eee4fea17bdc23]
+local_file.environment["uat"]: Refreshing state... [id=21f8a17bea7da789bb789a1abc6b72ffdcc177a2]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration and found no differences, so no changes are needed.
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day57$ terraform destroy
+local_file.environment["uat"]: Refreshing state... [id=21f8a17bea7da789bb789a1abc6b72ffdcc177a2]
+local_file.environment["dev"]: Refreshing state... [id=f4526628b2ceaf180c4f221741efd0e0dd2d8249]
+local_file.environment["prod"]: Refreshing state... [id=870759b6f5148206247a9a2667eee4fea17bdc23]
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # local_file.environment["dev"] will be destroyed
+  - resource "local_file" "environment" {
+      - content              = "DEV: Development environment - Version 2" -> null
+      - content_base64sha256 = "WV33nhUaJ6tUDB1npvTZUStOZACRQoT2s+P7bryE2OM=" -> null
+      - content_base64sha512 = "KNhiswCKNIbqbd89hJeVi//tmolQbRMxVp1Xp29TyDXHEWyVq6INsJJ6aOABJSvkehEy3cTEAkuwLrKvx+sdbg==" -> null
+      - content_md5          = "a537815ccb4b4ce6d121b924ff49c8f3" -> null
+      - content_sha1         = "f4526628b2ceaf180c4f221741efd0e0dd2d8249" -> null
+      - content_sha256       = "595df79e151a27ab540c1d67a6f4d9512b4e6400914284f6b3e3fb6ebc84d8e3" -> null
+      - content_sha512       = "28d862b3008a3486ea6ddf3d8497958bffed9a89506d1331569d57a76f53c835c7116c95aba20db0927a68e001252be47a1132ddc4c4024bb02eb2afc7eb1d6e" -> null
+      - directory_permission = "0777" -> null
+      - file_permission      = "0777" -> null
+      - filename             = "./dev.txt" -> null
+      - id                   = "f4526628b2ceaf180c4f221741efd0e0dd2d8249" -> null
+    }
+
+  # local_file.environment["prod"] will be destroyed
+  - resource "local_file" "environment" {
+      - content              = "PROD: Production environment" -> null
+      - content_base64sha256 = "QlTkoVK2c8GOxcXtmTE/Vx289uicrugWj9CjmAwImjQ=" -> null
+      - content_base64sha512 = "vjiZqEoy9rZoYQi19qnpPdxySxapzeutGj7e9+ldkZMvw67nAq9Sjz6G9A/jlWxk6GKVrub4D2IJts2WRpJM1w==" -> null
+      - content_md5          = "d01da3a6d936e3e7e830bf61ec277a8e" -> null
+      - content_sha1         = "870759b6f5148206247a9a2667eee4fea17bdc23" -> null
+      - content_sha256       = "4254e4a152b673c18ec5c5ed99313f571dbcf6e89caee8168fd0a3980c089a34" -> null
+      - content_sha512       = "be3899a84a32f6b6686108b5f6a9e93ddc724b16a9cdebad1a3edef7e95d91932fc3aee702af528f3e86f40fe3956c64e86295aee6f80f6209b6cd9646924cd7" -> null
+      - directory_permission = "0777" -> null
+      - file_permission      = "0777" -> null
+      - filename             = "./prod.txt" -> null
+      - id                   = "870759b6f5148206247a9a2667eee4fea17bdc23" -> null
+    }
+
+  # local_file.environment["uat"] will be destroyed
+  - resource "local_file" "environment" {
+      - content              = "UAT: User Acceptance Testing environment" -> null
+      - content_base64sha256 = "ZeyZGlbbphi/7vC/VEJbZEA+93L9iJIhzPafqRDaq+o=" -> null
+      - content_base64sha512 = "klLzFDZN4gtI9bmWKbrMyYm5/XYPZzOGB6EKY92Tc6K1JWqK7aSBA1FLPIVJFO60xIRrT/6dyMmtFiGd+nBiUQ==" -> null
+      - content_md5          = "7d4f92d47a86ce698836823720d5cad8" -> null
+      - content_sha1         = "21f8a17bea7da789bb789a1abc6b72ffdcc177a2" -> null
+      - content_sha256       = "65ec991a56dba618bfeef0bf54425b64403ef772fd889221ccf69fa910daabea" -> null
+      - content_sha512       = "9252f314364de20b48f5b99629baccc989b9fd760f67338607a10a63dd9373a2b5256a8aeda48103514b3c854914eeb4c4846b4ffe9dc8c9ad16219dfa706251" -> null
+      - directory_permission = "0777" -> null
+      - file_permission      = "0777" -> null
+      - filename             = "./uat.txt" -> null
+      - id                   = "21f8a17bea7da789bb789a1abc6b72ffdcc177a2" -> null
+    }
+
+Plan: 0 to add, 0 to change, 3 to destroy.
+
+Do you really want to destroy all resources?
+  Terraform will destroy all your managed infrastructure, as shown above.
+  There is no undo. Only 'yes' will be accepted to confirm.
+
+  Enter a value: yes
+
+local_file.environment["uat"]: Destroying... [id=21f8a17bea7da789bb789a1abc6b72ffdcc177a2]
+local_file.environment["dev"]: Destroying... [id=f4526628b2ceaf180c4f221741efd0e0dd2d8249]
+local_file.environment["prod"]: Destroying... [id=870759b6f5148206247a9a2667eee4fea17bdc23]
+local_file.environment["uat"]: Destruction complete after 0s
+local_file.environment["dev"]: Destruction complete after 0s
+local_file.environment["prod"]: Destruction complete after 0s
+
+Destroy complete! Resources: 3 destroyed.
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day57$ terraform state list
+
+terraform show
+
+ls -la
+The state file is empty. No resources are represented.
+total 32
+drwxrwxr-x 3 manu manu 4096 Dec 29 14:40 .
+drwxrwxr-x 9 manu manu 4096 Dec 29 13:44 ..
+-rw-rw-r-- 1 manu manu  490 Dec 29 14:32 main.tf
+drwxr-xr-x 3 manu manu 4096 Dec 29 14:17 .terraform
+-rw-r--r-- 1 manu manu 1257 Dec 29 14:17 .terraform.lock.hcl
+-rw-rw-r-- 1 manu manu  182 Dec 29 14:40 terraform.tfstate
+-rw-rw-r-- 1 manu manu 4293 Dec 29 14:40 terraform.tfstate.backup
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day57$ for file in dev.txt test.txt prod.txt uat.txt; do
+  if [ ! -e "$file" ]; then
+    echo "$file - Removed"
+  else
+    echo "$file - Still exists"
+  fi
+done
+dev.txt - Removed
+test.txt - Removed
+prod.txt - Removed
+uat.txt - Removed
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day57$ cat > .gitignore <<'EOF'
+# Terraform provider binaries
+.terraform/
+
+# Terraform state and backups
+*.tfstate
+*.tfstate.*
+
+# Saved execution plans
+*.tfplan
+
+# Variable files potentially containing secrets
+*.tfvars
+*.tfvars.json
+
+# Generated environment files
+/dev.txt
+/test.txt
+/prod.txt
+/uat.txt
+EOF
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day57$ chmod 600 terraform.tfstate terraform.tfstate.backup
+
+git check-ignore -v terraform.tfstate \
+terraform.tfstate.backup \
+.terraform/ \
+dev.txt test.txt prod.txt uat.txt
+
+git status --short -- .
+Terraform/Day57/.gitignore:5:*.tfstate  terraform.tfstate
+Terraform/Day57/.gitignore:6:*.tfstate.*        terraform.tfstate.backup
+Terraform/Day57/.gitignore:2:.terraform/        .terraform/
+Terraform/Day57/.gitignore:16:/dev.txt  dev.txt
+Terraform/Day57/.gitignore:17:/test.txt test.txt
+Terraform/Day57/.gitignore:18:/prod.txt prod.txt
+Terraform/Day57/.gitignore:19:/uat.txt  uat.txt
+?? ./
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day57$
