@@ -10,5 +10,5 @@ terraform {
 resource "local_file" "report" {
   filename        = "${path.module}/day59.txt"
   content         = "Terraform CI pipeline validation."
-  file_permission = "0644"
+  file_permission="0644"
 }
