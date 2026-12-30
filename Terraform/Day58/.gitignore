@@ -1,0 +1,25 @@
+# Terraform provider cache
+.terraform/
+
+# Terraform state and backups
+*.tfstate
+*.tfstate.*
+
+# Saved execution plans
+*.tfplan
+
+# Variable files that may contain secrets
+*.tfvars
+*.tfvars.json
+
+# Allow this non-sensitive assignment input
+!terraform.tfvars
+
+# Generated local files
+/dev.txt
+/test.txt
+/prod.txt
+
+# Crash logs
+crash.log
+crash.*.log
