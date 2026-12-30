@@ -1,0 +1,20 @@
+# Terraform provider cache
+.terraform/
+
+# State files and backups
+*.tfstate
+*.tfstate.*
+
+# Saved plans
+*.tfplan
+
+# Potentially sensitive variables
+*.tfvars
+*.tfvars.json
+
+# Generated file
+/day59.txt
+
+# Crash logs
+crash.log
+crash.*.log
