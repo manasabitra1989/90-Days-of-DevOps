@@ -1,0 +1,640 @@
+manu@Manasa:~/90-Days-of-DevOps/Terraform$ cd ~/90-Days-of-DevOps
+
+pwd
+
+git branch --show-current
+
+git status -sb
+
+ls -la .github/workflows/
+
+terraform version
+/home/manu/90-Days-of-DevOps
+main
+## main...origin/main
+?? Terraform/Day58/Day58_assignment_log.txt
+total 12
+drwxrwxr-x 2 manu manu 4096 Dec 17 16:10 .
+drwxrwxr-x 3 manu manu 4096 Dec 17 16:10 ..
+-rw-rw-r-- 1 manu manu 2489 Dec 17 16:10 docker-ci.yml
+Terraform v1.17.3
+on linux_amd64
+
+manu@Manasa:~/90-Days-of-DevOps$ mkdir -p Terraform/Day59
+
+cd Terraform/Day59
+
+pwd
+
+ls -la
+/home/manu/90-Days-of-DevOps/Terraform/Day59
+total 8
+drwxrwxr-x  2 manu manu 4096 Dec 30 14:03 .
+drwxrwxr-x 11 manu manu 4096 Dec 30 14:03 ..
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day59$ cat > main.tf <<'EOF'
+terraform {
+  required_providers {
+    local = {
+      source  = "hashicorp/local"
+      version = "~> 2.5"
+    }
+  }
+}
+
+resource "local_file" "report" {
+  filename        = "${path.module}/day59.txt"
+  content         = "Terraform CI pipeline validation."
+  file_permission = "0644"
+}
+EOF
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day59$ cat > .gitignore <<'EOF'
+# Terraform provider cache
+.terraform/
+
+# State files and backups
+*.tfstate
+*.tfstate.*
+
+# Saved plans
+*.tfplan
+
+# Potentially sensitive variables
+*.tfvars
+*.tfvars.json
+
+# Generated file
+/day59.txt
+
+# Crash logs
+crash.log
+crash.*.log
+EOF
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day59$ ls -la
+
+cat main.tf
+
+cat .gitignore
+
+git status --short --untracked-files=all
+total 16
+drwxrwxr-x  2 manu manu 4096 Dec 30 14:03 .
+drwxrwxr-x 11 manu manu 4096 Dec 30 14:03 ..
+-rw-rw-r--  1 manu manu  235 Dec 30 14:03 .gitignore
+-rw-rw-r--  1 manu manu  286 Dec 30 14:03 main.tf
+terraform {
+  required_providers {
+    local = {
+      source  = "hashicorp/local"
+      version = "~> 2.5"
+    }
+  }
+}
+
+resource "local_file" "report" {
+  filename        = "${path.module}/day59.txt"
+  content         = "Terraform CI pipeline validation."
+  file_permission = "0644"
+}
+# Terraform provider cache
+.terraform/
+
+# State files and backups
+*.tfstate
+*.tfstate.*
+
+# Saved plans
+*.tfplan
+
+# Potentially sensitive variables
+*.tfvars
+*.tfvars.json
+
+# Generated file
+/day59.txt
+
+# Crash logs
+crash.log
+crash.*.log
+?? ../Day58/Day58_assignment_log.txt
+?? .gitignore
+?? main.tf
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day59$ cd ~/90-Days-of-DevOps
+
+pwd
+
+ls -la .github/workflows/
+/home/manu/90-Days-of-DevOps
+total 12
+drwxrwxr-x 2 manu manu 4096 Dec 17 16:10 .
+drwxrwxr-x 3 manu manu 4096 Dec 17 16:10 ..
+-rw-rw-r-- 1 manu manu 2489 Dec 17 16:10 docker-ci.yml
+manu@Manasa:~/90-Days-of-DevOps$ cat > .github/workflows/terraform-ci.yml <<'EOF'
+name: Terraform CI
+
+on:
+  push:
+    branches: ["main"]
+
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  terraform-check:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: Terraform/Day59
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.17.3"
+
+      - name: Format
+        run: terraform fmt -check -recursive
+
+      - name: Initialize
+        run: terraform init -backend=false
+
+      - name: Validate
+        run: terraform validate
+
+      - name: Plan
+        run: terraform plan -input=false -lock=false
+EOF
+manu@Manasa:~/90-Days-of-DevOps$ ls -la .github/workflows/
+
+cat .github/workflows/terraform-ci.yml
+
+git status -sb
+
+git diff -- .github/workflows/docker-ci.yml
+total 16
+drwxrwxr-x 2 manu manu 4096 Dec 30 14:06 .
+drwxrwxr-x 3 manu manu 4096 Dec 17 16:10 ..
+-rw-rw-r-- 1 manu manu 2489 Dec 17 16:10 docker-ci.yml
+-rw-rw-r-- 1 manu manu  655 Dec 30 14:06 terraform-ci.yml
+name: Terraform CI
+
+on:
+  push:
+    branches: ["main"]
+
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  terraform-check:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: Terraform/Day59
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.17.3"
+
+      - name: Format
+        run: terraform fmt -check -recursive
+
+      - name: Initialize
+        run: terraform init -backend=false
+
+      - name: Validate
+        run: terraform validate
+
+      - name: Plan
+        run: terraform plan -input=false -lock=false
+## main...origin/main
+?? .github/workflows/terraform-ci.yml
+?? Terraform/Day58/Day58_assignment_log.txt
+?? Terraform/Day59/
+manu@Manasa:~/90-Days-of-DevOps$ cd ~/90-Days-of-DevOps/Terraform/Day59
+
+terraform fmt -check -recursive
+
+terraform init -backend=false
+
+terraform validate
+
+terraform plan -input=false -lock=false
+
+ls -la
+Initializing provider plugins...
+- Finding hashicorp/local versions matching "~> 2.5"...
+- Installing hashicorp/local v2.9.1...
+- Installed hashicorp/local v2.9.1 (signed by HashiCorp)
+
+Terraform has created a lock file .terraform.lock.hcl to record the provider
+selections it made above. Include this file in your version control repository
+so that Terraform can guarantee to make the same selections by default when
+you run "terraform init" in the future.
+
+Terraform has been successfully initialized!
+
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+Success! The configuration is valid.
+
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # local_file.report will be created
+  + resource "local_file" "report" {
+      + content              = "Terraform CI pipeline validation."
+      + content_base64sha256 = (known after apply)
+      + content_base64sha512 = (known after apply)
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + directory_permission = "0777"
+      + file_permission      = "0644"
+      + filename             = "./day59.txt"
+      + id                   = (known after apply)
+    }
+
+Plan: 1 to add, 0 to change, 0 to destroy.
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't guarantee to take exactly these actions if you run "terraform apply" now.
+total 24
+drwxrwxr-x  3 manu manu 4096 Dec 30 14:15 .
+drwxrwxr-x 11 manu manu 4096 Dec 30 14:03 ..
+-rw-rw-r--  1 manu manu  235 Dec 30 14:03 .gitignore
+-rw-rw-r--  1 manu manu  286 Dec 30 14:03 main.tf
+drwxr-xr-x  3 manu manu 4096 Dec 30 14:15 .terraform
+-rw-r--r--  1 manu manu 1257 Dec 30 14:15 .terraform.lock.hcl
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day59$ cd ~/90-Days-of-DevOps
+
+git add .github/workflows/terraform-ci.yml \
+Terraform/Day59/main.tf \
+Terraform/Day59/.gitignore \
+Terraform/Day59/.terraform.lock.hcl
+manu@Manasa:~/90-Days-of-DevOps$ git diff --cached --name-status
+
+git diff --cached --stat
+
+git status -sb
+
+git diff HEAD -- .github/workflows/docker-ci.yml
+A       .github/workflows/terraform-ci.yml
+A       Terraform/Day59/.gitignore
+A       Terraform/Day59/.terraform.lock.hcl
+A       Terraform/Day59/main.tf
+ .github/workflows/terraform-ci.yml  | 38 ++++++++++++++++++++++++++++++++++++++
+ Terraform/Day59/.gitignore          | 20 ++++++++++++++++++++
+ Terraform/Day59/.terraform.lock.hcl | 23 +++++++++++++++++++++++
+ Terraform/Day59/main.tf             | 14 ++++++++++++++
+ 4 files changed, 95 insertions(+)
+## main...origin/main
+A  .github/workflows/terraform-ci.yml
+A  Terraform/Day59/.gitignore
+A  Terraform/Day59/.terraform.lock.hcl
+A  Terraform/Day59/main.tf
+?? Terraform/Day58/Day58_assignment_log.txt
+manu@Manasa:~/90-Days-of-DevOps$ git commit -m "Day 59: Terraform CI with GitHub Actions"
+
+git push origin main
+
+git status -sb
+
+git log -1 --oneline
+[main 85745b9] Day 59: Terraform CI with GitHub Actions
+ 4 files changed, 95 insertions(+)
+ create mode 100644 .github/workflows/terraform-ci.yml
+ create mode 100644 Terraform/Day59/.gitignore
+ create mode 100644 Terraform/Day59/.terraform.lock.hcl
+ create mode 100644 Terraform/Day59/main.tf
+Enumerating objects: 14, done.
+Counting objects: 100% (14/14), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (9/9), done.
+Writing objects: 100% (10/10), 2.04 KiB | 694.00 KiB/s, done.
+Total 10 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (2/2), completed with 2 local objects.
+To https://github.com/manasabitra1989/90-Days-of-DevOps.git
+ ! [remote rejected] main -> main (refusing to allow a Personal Access Token to create or update workflow `.github/workflows/terraform-ci.yml` without `workflow` scope)
+error: failed to push some refs to 'https://github.com/manasabitra1989/90-Days-of-DevOps.git'
+## main...origin/main [ahead 1]
+?? Terraform/Day58/Day58_assignment_log.txt
+85745b9 (HEAD -> main) Day 59: Terraform CI with GitHub Actions
+manu@Manasa:~/90-Days-of-DevOps$ git config --show-origin --get-all credential.helper
+file:/home/manu/.gitconfig      cache --timeout=86400
+manu@Manasa:~/90-Days-of-DevOps$ printf 'protocol=https\nhost=github.com\nusername=manasabitra1989\n\n' | git credential reject
+manu@Manasa:~/90-Days-of-DevOps$ cd ~/90-Days-of-DevOps
+
+git push origin main
+Username for 'https://github.com': manasabitra1989
+Password for 'https://manasabitra1989@github.com':
+Enumerating objects: 14, done.
+Counting objects: 100% (14/14), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (9/9), done.
+Writing objects: 100% (10/10), 2.04 KiB | 416.00 KiB/s, done.
+Total 10 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (2/2), completed with 2 local objects.
+To https://github.com/manasabitra1989/90-Days-of-DevOps.git
+ ! [remote rejected] main -> main (refusing to allow a Personal Access Token to create or update workflow `.github/workflows/terraform-ci.yml` without `workflow` scope)
+error: failed to push some refs to 'https://github.com/manasabitra1989/90-Days-of-DevOps.git'
+manu@Manasa:~/90-Days-of-DevOps$ git -c credential.helper= push origin main
+Username for 'https://github.com': manasabitra1989
+Password for 'https://manasabitra1989@github.com':
+Enumerating objects: 14, done.
+Counting objects: 100% (14/14), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (9/9), done.
+Writing objects: 100% (10/10), 2.04 KiB | 694.00 KiB/s, done.
+Total 10 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (2/2), completed with 2 local objects.
+To https://github.com/manasabitra1989/90-Days-of-DevOps.git
+   6855468..85745b9  main -> main
+manu@Manasa:~/90-Days-of-DevOps$ cd ~/90-Days-of-DevOps
+
+git status -sb
+
+git switch -c day59-ci-failure-test
+
+git branch --show-current
+## main...origin/main
+?? Terraform/Day58/Day58_assignment_log.txt
+Switched to a new branch 'day59-ci-failure-test'
+day59-ci-failure-test
+manu@Manasa:~/90-Days-of-DevOps$ cd ~/90-Days-of-DevOps/Terraform/Day59
+
+sed -i 's/file_permission = "0644"/file_permission="0644"/' main.tf
+
+cat main.tf
+
+git diff -- main.tf
+terraform {
+  required_providers {
+    local = {
+      source  = "hashicorp/local"
+      version = "~> 2.5"
+    }
+  }
+}
+
+resource "local_file" "report" {
+  filename        = "${path.module}/day59.txt"
+  content         = "Terraform CI pipeline validation."
+  file_permission="0644"
+}
+diff --git a/Terraform/Day59/main.tf b/Terraform/Day59/main.tf
+index 561f1d0..3d3f3cc 100644
+--- a/Terraform/Day59/main.tf
++++ b/Terraform/Day59/main.tf
+@@ -10,5 +10,5 @@ terraform {
+ resource "local_file" "report" {
+   filename        = "${path.module}/day59.txt"
+   content         = "Terraform CI pipeline validation."
+-  file_permission = "0644"
++  file_permission="0644"
+ }
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day59$ terraform fmt -check -recursive
+
+echo "Exit code: $?"
+main.tf
+Exit code: 3
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day59$ cd ~/90-Days-of-DevOps
+
+git add Terraform/Day59/main.tf
+
+git diff --cached
+
+git commit -m "Day 59: Test intentional Terraform formatting failure"
+
+git -c credential.helper= push -u origin day59-ci-failure-test
+diff --git a/Terraform/Day59/main.tf b/Terraform/Day59/main.tf
+index 561f1d0..3d3f3cc 100644
+--- a/Terraform/Day59/main.tf
++++ b/Terraform/Day59/main.tf
+@@ -10,5 +10,5 @@ terraform {
+ resource "local_file" "report" {
+   filename        = "${path.module}/day59.txt"
+   content         = "Terraform CI pipeline validation."
+-  file_permission = "0644"
++  file_permission="0644"
+ }
+[day59-ci-failure-test 9aa1830] Day 59: Test intentional Terraform formatting failure
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Username for 'https://github.com': manasabitra1989
+Password for 'https://manasabitra1989@github.com':
+Enumerating objects: 9, done.
+Counting objects: 100% (9/9), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (5/5), done.
+Writing objects: 100% (5/5), 448 bytes | 224.00 KiB/s, done.
+Total 5 (delta 4), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (4/4), completed with 4 local objects.
+remote:
+remote: Create a pull request for 'day59-ci-failure-test' on GitHub by visiting:
+remote:      https://github.com/manasabitra1989/90-Days-of-DevOps/pull/new/day59-ci-failure-test
+remote:
+To https://github.com/manasabitra1989/90-Days-of-DevOps.git
+ * [new branch]      day59-ci-failure-test -> day59-ci-failure-test
+branch 'day59-ci-failure-test' set up to track 'origin/day59-ci-failure-test'.
+manu@Manasa:~/90-Days-of-DevOps$ cd ~/90-Days-of-DevOps
+
+git branch --show-current
+
+cd Terraform/Day59
+
+terraform fmt
+
+terraform fmt -check -recursive
+
+echo "Exit code: $?"
+
+git diff -- main.tf
+day59-ci-failure-test
+main.tf
+Exit code: 0
+diff --git a/Terraform/Day59/main.tf b/Terraform/Day59/main.tf
+index 3d3f3cc..561f1d0 100644
+--- a/Terraform/Day59/main.tf
++++ b/Terraform/Day59/main.tf
+@@ -10,5 +10,5 @@ terraform {
+ resource "local_file" "report" {
+   filename        = "${path.module}/day59.txt"
+   content         = "Terraform CI pipeline validation."
+-  file_permission="0644"
++  file_permission = "0644"
+ }
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day59$ cd ~/90-Days-of-DevOps
+
+git add Terraform/Day59/main.tf
+
+git commit -m "Day 59: Fix Terraform formatting after CI failure"
+
+git -c credential.helper= push origin day59-ci-failure-test
+[day59-ci-failure-test efd4377] Day 59: Fix Terraform formatting after CI failure
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Username for 'https://github.com': manasabitra1989
+Password for 'https://manasabitra1989@github.com':
+Enumerating objects: 9, done.
+Counting objects: 100% (9/9), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (5/5), done.
+Writing objects: 100% (5/5), 447 bytes | 223.00 KiB/s, done.
+Total 5 (delta 4), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (4/4), completed with 4 local objects.
+To https://github.com/manasabitra1989/90-Days-of-DevOps.git
+   9aa1830..efd4377  day59-ci-failure-test -> day59-ci-failure-test
+manu@Manasa:~/90-Days-of-DevOps$ cd ~/90-Days-of-DevOps
+
+git status -sb
+
+git switch main
+
+git pull --ff-only origin main
+
+git branch --show-current
+## day59-ci-failure-test...origin/day59-ci-failure-test
+?? Terraform/Day58/Day58_assignment_log.txt
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+From https://github.com/manasabitra1989/90-Days-of-DevOps
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+main
+manu@Manasa:~/90-Days-of-DevOps$ cd ~/90-Days-of-DevOps/Terraform/Day59
+
+terraform fmt -check -recursive
+
+echo "Format exit code: $?"
+
+terraform validate
+
+terraform plan -input=false -lock=false
+Format exit code: 0
+Success! The configuration is valid.
+
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # local_file.report will be created
+  + resource "local_file" "report" {
+      + content              = "Terraform CI pipeline validation."
+      + content_base64sha256 = (known after apply)
+      + content_base64sha512 = (known after apply)
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + directory_permission = "0777"
+      + file_permission      = "0644"
+      + filename             = "./day59.txt"
+      + id                   = (known after apply)
+    }
+
+Plan: 1 to add, 0 to change, 0 to destroy.
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't guarantee to take exactly these actions if you run "terraform apply" now.
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day59$ git check-ignore -v \
+.terraform/ \
+terraform.tfstate \
+terraform.tfstate.backup \
+saved.tfplan \
+secret.tfvars \
+secret.tfvars.json \
+day59.txt
+Terraform/Day59/.gitignore:2:.terraform/        .terraform/
+Terraform/Day59/.gitignore:5:*.tfstate  terraform.tfstate
+Terraform/Day59/.gitignore:6:*.tfstate.*        terraform.tfstate.backup
+Terraform/Day59/.gitignore:9:*.tfplan   saved.tfplan
+Terraform/Day59/.gitignore:12:*.tfvars  secret.tfvars
+Terraform/Day59/.gitignore:13:*.tfvars.json     secret.tfvars.json
+Terraform/Day59/.gitignore:16:/day59.txt        day59.txt
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day59$ git ls-files -- .
+.gitignore
+.terraform.lock.hcl
+main.tf
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day59$ ls -la
+
+find . -maxdepth 1 -type f \
+\( -name "*.tfstate*" -o -name "*.tfplan" -o -name "day59.txt" \) \
+-print
+total 24
+drwxrwxr-x  3 manu manu 4096 Dec 30 15:25 .
+drwxrwxr-x 11 manu manu 4096 Dec 30 14:03 ..
+-rw-rw-r--  1 manu manu  235 Dec 30 14:03 .gitignore
+-rw-rw-r--  1 manu manu  286 Dec 30 15:25 main.tf
+drwxr-xr-x  3 manu manu 4096 Dec 30 14:15 .terraform
+-rw-r--r--  1 manu manu 1257 Dec 30 14:15 .terraform.lock.hcl
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day59$ cd ~/90-Days-of-DevOps
+
+cat .github/workflows/terraform-ci.yml
+
+git diff 85745b9 HEAD -- .github/workflows/docker-ci.yml
+
+git status -sb
+name: Terraform CI
+
+on:
+  push:
+    branches: ["main"]
+
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  terraform-check:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: Terraform/Day59
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.17.3"
+
+      - name: Format
+        run: terraform fmt -check -recursive
+
+      - name: Initialize
+        run: terraform init -backend=false
+
+      - name: Validate
+        run: terraform validate
+
+      - name: Plan
+        run: terraform plan -input=false -lock=false
+## main...origin/main
+?? Terraform/Day58/Day58_assignment_log.txt
+manu@Manasa:~/90-Days-of-DevOps$

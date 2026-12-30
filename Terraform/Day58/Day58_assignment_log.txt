@@ -1,0 +1,483 @@
+Using username "manu".
+manu@127.0.0.1's password:
+Send automatic password
+Linux Manasa 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27                                                                              00:24:11 UTC 2026 x86_64
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+Last login: Tue Dec 29 07:32:20 2026 from 172.27.48.1
+manu@Manasa:~$ cd ~/90-Days-of-DevOps/Terraform
+mkdir -p Day58
+cd Day58
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day58$ pwd
+ls -la
+terraform version
+/home/manu/90-Days-of-DevOps/Terraform/Day58
+total 8
+drwxrwxr-x  2 manu manu 4096 Dec 30 05:03 .
+drwxrwxr-x 10 manu manu 4096 Dec 30 05:03 ..
+Terraform v1.17.3
+on linux_amd64
+
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day58$ cat > main.tf <<'EOF'
+terraform {
+  required_providers {
+    local = {
+      source  = "hashicorp/local"
+      version = "~> 2.5"
+    }
+  }
+}
+
+variable "environment" {
+  type = string
+
+  validation {
+    condition     = contains(["dev", "test", "prod"], var.environment)
+    error_message = "Use dev, test, or prod."
+  }
+}
+
+resource "local_file" "report" {
+  filename = "${path.module}/${var.environment}.txt"
+  content  = "Validation passed for ${var.environment}."
+}
+EOF
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day58$ cat > terraform.tfvars <<'EOF'
+environment = "dev"
+EOF
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day58$ pwd
+ls -l
+cat main.tf
+cat terraform.tfvars
+/home/manu/90-Days-of-DevOps/Terraform/Day58
+total 8
+-rw-rw-r-- 1 manu manu 447 Dec 30 07:39 main.tf
+-rw-rw-r-- 1 manu manu  20 Dec 30 07:40 terraform.tfvars
+terraform {
+  required_providers {
+    local = {
+      source  = "hashicorp/local"
+      version = "~> 2.5"
+    }
+  }
+}
+
+variable "environment" {
+  type = string
+
+  validation {
+    condition     = contains(["dev", "test", "prod"], var.environment)
+    error_message = "Use dev, test, or prod."
+  }
+}
+
+resource "local_file" "report" {
+  filename = "${path.module}/${var.environment}.txt"
+  content  = "Validation passed for ${var.environment}."
+}
+environment = "dev"
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day58$ terraform fmt -check
+echo $?
+0
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day58$ terraform fmt -recursive
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day58$ terraform init
+Initializing the backend...
+
+Initializing provider plugins...
+- Finding hashicorp/local versions matching "~> 2.5"...
+- Installing hashicorp/local v2.9.1...
+- Installed hashicorp/local v2.9.1 (signed by HashiCorp)
+
+Terraform has created a lock file .terraform.lock.hcl to record the provider
+selections it made above. Include this file in your version control repository
+so that Terraform can guarantee to make the same selections by default when
+you run "terraform init" in the future.
+
+Terraform has been successfully initialized!
+
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day58$ terraform validate
+Success! The configuration is valid.
+
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day58$ terraform plan
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # local_file.report will be created
+  + resource "local_file" "report" {
+      + content              = "Validation passed for dev."
+      + content_base64sha256 = (known after apply)
+      + content_base64sha512 = (known after apply)
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + directory_permission = "0777"
+      + file_permission      = "0777"
+      + filename             = "./dev.txt"
+      + id                   = (known after apply)
+    }
+
+Plan: 1 to add, 0 to change, 0 to destroy.
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't guarantee to take exactly these actions if you run "terraform apply" now.
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day58$ ls -la
+total 24
+drwxrwxr-x  3 manu manu 4096 Dec 30 08:07 .
+drwxrwxr-x 10 manu manu 4096 Dec 30 05:03 ..
+-rw-rw-r--  1 manu manu  447 Dec 30 07:39 main.tf
+drwxr-xr-x  3 manu manu 4096 Dec 30 08:06 .terraform
+-rw-r--r--  1 manu manu 1257 Dec 30 08:06 .terraform.lock.hcl
+-rw-rw-r--  1 manu manu   20 Dec 30 07:40 terraform.tfvars
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day58$ terraform fmt -check
+echo $?
+terraform fmt -recursive
+terraform init
+terraform validate
+terraform plan
+ls -la
+0
+Initializing the backend...
+
+Initializing provider plugins...
+- Reusing version 2.9.1 of hashicorp/local from the dependency lock file
+- Using previously-installed hashicorp/local v2.9.1
+
+Terraform has been successfully initialized!
+
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+Success! The configuration is valid.
+
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # local_file.report will be created
+  + resource "local_file" "report" {
+      + content              = "Validation passed for dev."
+      + content_base64sha256 = (known after apply)
+      + content_base64sha512 = (known after apply)
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + directory_permission = "0777"
+      + file_permission      = "0777"
+      + filename             = "./dev.txt"
+      + id                   = (known after apply)
+    }
+
+Plan: 1 to add, 0 to change, 0 to destroy.
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't guarantee to take exactly these actions if you run "terraform apply" now.
+total 24
+drwxrwxr-x  3 manu manu 4096 Dec 30 08:08 .
+drwxrwxr-x 10 manu manu 4096 Dec 30 05:03 ..
+-rw-rw-r--  1 manu manu  447 Dec 30 07:39 main.tf
+drwxr-xr-x  3 manu manu 4096 Dec 30 08:06 .terraform
+-rw-r--r--  1 manu manu 1257 Dec 30 08:06 .terraform.lock.hcl
+-rw-rw-r--  1 manu manu   20 Dec 30 07:40 terraform.tfvars
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day58$ cat terraform.tfvars
+environment = "dev"
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day58$ cat > terraform.tfvars <<'EOF'
+environment = "stage"
+EOF
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day58$ cat terraform.tfvars
+environment = "stage"
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day58$ terraform fmt -check
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day58$ echo $?
+0
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day58$ terraform validate
+Success! The configuration is valid.
+
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day58$ terraform plan
+
+Planning failed. Terraform encountered an error while generating this plan.
+
+╷
+│ Error: Invalid value for variable
+│
+│   on terraform.tfvars line 1:
+│    1: environment = "stage"
+│     ├────────────────
+│     │ var.environment is "stage"
+│
+│ Use dev, test, or prod.
+│
+│ This was checked by the validation rule at main.tf:13,3-13.
+╵
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day58$ echo $?
+1
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day58$ cat > terraform.tfvars <<'EOF'
+environment = "dev"
+EOF
+
+cat terraform.tfvars
+environment = "dev"
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day58$ terraform fmt -check
+terraform validate
+terraform plan
+Success! The configuration is valid.
+
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # local_file.report will be created
+  + resource "local_file" "report" {
+      + content              = "Validation passed for dev."
+      + content_base64sha256 = (known after apply)
+      + content_base64sha512 = (known after apply)
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + directory_permission = "0777"
+      + file_permission      = "0777"
+      + filename             = "./dev.txt"
+      + id                   = (known after apply)
+    }
+
+Plan: 1 to add, 0 to change, 0 to destroy.
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't guarantee to take exactly these actions if you run "terraform apply" now.
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day58$ terraform apply
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # local_file.report will be created
+  + resource "local_file" "report" {
+      + content              = "Validation passed for dev."
+      + content_base64sha256 = (known after apply)
+      + content_base64sha512 = (known after apply)
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + directory_permission = "0777"
+      + file_permission      = "0777"
+      + filename             = "./dev.txt"
+      + id                   = (known after apply)
+    }
+
+Plan: 1 to add, 0 to change, 0 to destroy.
+
+Do you want to perform these actions?
+  Terraform will perform the actions described above.
+  Only 'yes' will be accepted to approve.
+
+  Enter a value: yes
+
+local_file.report: Creating...
+local_file.report: Creation complete after 0s [id=0edd82cfa393da469a6274d5441699d3c5daec29]
+
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day58$ ls -l dev.txt
+cat dev.txt
+echo
+-rwxrwxr-x 1 manu manu 26 Dec 30 09:27 dev.txt
+Validation passed for dev.
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day58$ terraform state list
+terraform show
+local_file.report
+# local_file.report:
+resource "local_file" "report" {
+    content              = "Validation passed for dev."
+    content_base64sha256 = "rrNuLtkNANJ77tyAWnPNlTz26Z3IiR1ZCnbRIMsPQ8M="
+    content_base64sha512 = "z47/ub+lN7qq4YdAn8+gvsaUIIU1K0IXdMFS/zT1UCAXo/Xdwj6avXutisb4nZogbQw5zU+iDwW1TQGHlc0qXQ=="
+    content_md5          = "c28f7b2764858f1bdc2c49db1a2b1c08"
+    content_sha1         = "0edd82cfa393da469a6274d5441699d3c5daec29"
+    content_sha256       = "aeb36e2ed90d00d27beedc805a73cd953cf6e99dc8891d590a76d120cb0f43c3"
+    content_sha512       = "cf8effb9bfa537baaae187409fcfa0bec6942085352b421774c152ff34f5502017a3f5ddc23e9abd7bad8ac6f89d9a206d0c39cd4fa20f05b54d018795cd2a5d"
+    directory_permission = "0777"
+    file_permission      = "0777"
+    filename             = "./dev.txt"
+    id                   = "0edd82cfa393da469a6274d5441699d3c5daec29"
+}
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day58$ terraform plan
+local_file.report: Refreshing state... [id=0edd82cfa393da469a6274d5441699d3c5daec29]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration and found no differences, so no changes are needed.
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day58$ cd ~/90-Days-of-DevOps/Terraform/Day58
+
+pwd
+terraform state list
+cat terraform.tfvars
+ls -l dev.txt
+/home/manu/90-Days-of-DevOps/Terraform/Day58
+local_file.report
+environment = "dev"
+-rwxrwxr-x 1 manu manu 26 Dec 30 09:27 dev.txt
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day58$ terraform plan -destroy
+local_file.report: Refreshing state... [id=0edd82cfa393da469a6274d5441699d3c5daec29]
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # local_file.report will be destroyed
+  - resource "local_file" "report" {
+      - content              = "Validation passed for dev." -> null
+      - content_base64sha256 = "rrNuLtkNANJ77tyAWnPNlTz26Z3IiR1ZCnbRIMsPQ8M=" -> null
+      - content_base64sha512 = "z47/ub+lN7qq4YdAn8+gvsaUIIU1K0IXdMFS/zT1UCAXo/Xdwj6avXutisb4nZogbQw5zU+iDwW1TQGHlc0qXQ==" -> null
+      - content_md5          = "c28f7b2764858f1bdc2c49db1a2b1c08" -> null
+      - content_sha1         = "0edd82cfa393da469a6274d5441699d3c5daec29" -> null
+      - content_sha256       = "aeb36e2ed90d00d27beedc805a73cd953cf6e99dc8891d590a76d120cb0f43c3" -> null
+      - content_sha512       = "cf8effb9bfa537baaae187409fcfa0bec6942085352b421774c152ff34f5502017a3f5ddc23e9abd7bad8ac6f89d9a206d0c39cd4fa20f05b54d018795cd2a5d" -> null
+      - directory_permission = "0777" -> null
+      - file_permission      = "0777" -> null
+      - filename             = "./dev.txt" -> null
+      - id                   = "0edd82cfa393da469a6274d5441699d3c5daec29" -> null
+    }
+
+Plan: 0 to add, 0 to change, 1 to destroy.
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't guarantee to take exactly these actions if you run "terraform apply" now.
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day58$ terraform destroy
+local_file.report: Refreshing state... [id=0edd82cfa393da469a6274d5441699d3c5daec29]
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # local_file.report will be destroyed
+  - resource "local_file" "report" {
+      - content              = "Validation passed for dev." -> null
+      - content_base64sha256 = "rrNuLtkNANJ77tyAWnPNlTz26Z3IiR1ZCnbRIMsPQ8M=" -> null
+      - content_base64sha512 = "z47/ub+lN7qq4YdAn8+gvsaUIIU1K0IXdMFS/zT1UCAXo/Xdwj6avXutisb4nZogbQw5zU+iDwW1TQGHlc0qXQ==" -> null
+      - content_md5          = "c28f7b2764858f1bdc2c49db1a2b1c08" -> null
+      - content_sha1         = "0edd82cfa393da469a6274d5441699d3c5daec29" -> null
+      - content_sha256       = "aeb36e2ed90d00d27beedc805a73cd953cf6e99dc8891d590a76d120cb0f43c3" -> null
+      - content_sha512       = "cf8effb9bfa537baaae187409fcfa0bec6942085352b421774c152ff34f5502017a3f5ddc23e9abd7bad8ac6f89d9a206d0c39cd4fa20f05b54d018795cd2a5d" -> null
+      - directory_permission = "0777" -> null
+      - file_permission      = "0777" -> null
+      - filename             = "./dev.txt" -> null
+      - id                   = "0edd82cfa393da469a6274d5441699d3c5daec29" -> null
+    }
+
+Plan: 0 to add, 0 to change, 1 to destroy.
+
+Do you really want to destroy all resources?
+  Terraform will destroy all your managed infrastructure, as shown above.
+  There is no undo. Only 'yes' will be accepted to confirm.
+
+  Enter a value: yes
+
+local_file.report: Destroying... [id=0edd82cfa393da469a6274d5441699d3c5daec29]
+local_file.report: Destruction complete after 0s
+
+Destroy complete! Resources: 1 destroyed.
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day58$ terraform state list
+terraform show
+
+if [ ! -f dev.txt ]; then
+    echo "SUCCESS: dev.txt has been removed."
+else
+    echo "WARNING: dev.txt still exists."
+fi
+The state file is empty. No resources are represented.
+SUCCESS: dev.txt has been removed.
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day58$ cat > .gitignore <<'EOF'
+# Terraform provider cache
+.terraform/
+
+# Terraform state and backups
+*.tfstate
+*.tfstate.*
+
+# Saved execution plans
+*.tfplan
+
+# Variable files that may contain secrets
+*.tfvars
+*.tfvars.json
+
+# Allow this non-sensitive assignment input
+!terraform.tfvars
+
+# Generated local files
+/dev.txt
+/test.txt
+/prod.txt
+
+# Crash logs
+crash.log
+crash.*.log
+EOF
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day58$ chmod 600 terraform.tfstate
+
+if [ -f terraform.tfstate.backup ]; then
+    chmod 600 terraform.tfstate.backup
+fi
+
+ls -l terraform.tfstate*
+-rw------- 1 manu manu  311 Dec 30 11:07 terraform.tfstate
+-rw------- 1 manu manu 1861 Dec 30 11:07 terraform.tfstate.backup
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day58$ git check-ignore -v \
+.terraform/ \
+terraform.tfstate \
+terraform.tfstate.backup \
+demo.tfplan \
+dev.txt
+Terraform/Day58/.gitignore:2:.terraform/        .terraform/
+Terraform/Day58/.gitignore:5:*.tfstate  terraform.tfstate
+Terraform/Day58/.gitignore:6:*.tfstate.*        terraform.tfstate.backup
+Terraform/Day58/.gitignore:9:*.tfplan   demo.tfplan
+Terraform/Day58/.gitignore:19:/dev.txt  dev.txt
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day58$ git status --short --untracked-files=all
+
+ls -la
+?? .gitignore
+?? .terraform.lock.hcl
+?? main.tf
+?? terraform.tfvars
+total 36
+drwxrwxr-x  3 manu manu 4096 Dec 30 11:07 .
+drwxrwxr-x 10 manu manu 4096 Dec 30 05:03 ..
+-rw-rw-r--  1 manu manu  345 Dec 30 11:07 .gitignore
+-rw-rw-r--  1 manu manu  447 Dec 30 07:39 main.tf
+drwxr-xr-x  3 manu manu 4096 Dec 30 08:06 .terraform
+-rw-r--r--  1 manu manu 1257 Dec 30 08:06 .terraform.lock.hcl
+-rw-------  1 manu manu  311 Dec 30 11:07 terraform.tfstate
+-rw-------  1 manu manu 1861 Dec 30 11:07 terraform.tfstate.backup
+-rw-rw-r--  1 manu manu   20 Dec 30 09:27 terraform.tfvars
+manu@Manasa:~/90-Days-of-DevOps/Terraform/Day58$
