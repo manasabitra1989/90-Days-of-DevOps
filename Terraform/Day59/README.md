@@ -2,7 +2,7 @@
 
 > DevOps Winter Arc | Hands-on Infrastructure as Code validation | December 30, 2026
 
-[![Terraform CI](https://github.com/manasabitra1989/90-Days-of-DevOps/actions/workflows/terraform-ci.yml/badge.svg)](https://github.com/manasabitra1989/90-Days-of-DevOps/actions/workflows/terraform-ci.yml)
+[![Terraform CI](https://github.com/manasabitra1989/90-Days-of-DevOps/actions/workflows/terraform-ci.yml/badge.svg?branch=main)](https://github.com/manasabitra1989/90-Days-of-DevOps/actions/workflows/terraform-ci.yml)
 
 ## 1. Objective and outcome
 
