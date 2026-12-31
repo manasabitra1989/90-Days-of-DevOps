@@ -1,0 +1,1758 @@
+Using username "manu".
+manu@127.0.0.1's password:
+Send automatic password
+Linux Manasa 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27                                                                              00:24:11 UTC 2026 x86_64
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+Last login: Wed Dec 30 04:58:45 2026 from 127.0.0.1
+manu@Manasa:~$ hostname
+
+cat /etc/os-release
+
+pwd
+Manasa
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.8
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+/home/manu
+manu@Manasa:~$ git --version
+
+docker --version
+
+kubectl version --client
+
+kind version
+
+helm version
+git version 2.47.3
+-bash: docker: command not found
+-bash: kubectl: command not found
+kind v0.33.0 go1.26.7 linux/amd64
+version.BuildInfo{Version:"v4.3.3", GitCommit:"cd79a8946f4c14b5c153fe988f14d0b2fe32f11c", GitTreeState:"clean", GoVersion:"go1.27.4", KubeClientVersion:"v1.37"}
+manu@Manasa:~$ docker info --format '{{.ServerVersion}}'
+
+kind get clusters
+
+kubectl config current-context
+
+kubectl config get-contexts
+-bash: docker: command not found
+ERROR: failed to list clusters: command "docker ps -a --filter label=io.x-k8s.kind.cluster --format '{{.Label "io.x-k8s.kind.cluster"}}'" failed with error: exec: "docker": executable file not found in $PATH
+Command Output:
+-bash: kubectl: command not found
+-bash: kubectl: command not found
+manu@Manasa:~$ cd ~/90-Days-of-DevOps
+
+git status -sb
+
+ls -ld day60-gitops-argocd
+## main...origin/main
+ls: cannot access 'day60-gitops-argocd': No such file or directory
+manu@Manasa:~/90-Days-of-DevOps$ echo "$PATH"
+
+command -v docker
+
+command -v kubectl
+
+command -v kind
+
+command -v helm
+/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games
+/usr/bin/docker
+/usr/local/bin/kubectl
+/usr/local/bin/kind
+/usr/local/bin/helm
+manu@Manasa:~/90-Days-of-DevOps$ ls -l /usr/local/bin/kubectl \
+/usr/bin/kubectl \
+/usr/local/bin/docker \
+/usr/bin/docker 2>/dev/null
+lrwxrwxrwx 1 root root 48 Dec 31 10:00 /usr/bin/docker -> /mnt/wsl/docker-desktop/cli-tools/usr/bin/docker
+lrwxrwxrwx 1 root root 55 Dec 31 10:00 /usr/local/bin/kubectl -> /mnt/wsl/docker-desktop/cli-tools/usr/local/bin/kubectl
+manu@Manasa:~/90-Days-of-DevOps$ ls -ld /mnt/wsl/docker-desktop*
+
+ls -l /var/run/docker.sock
+drwxr-xr-x 4 root root 100 Dec 31 10:00 /mnt/wsl/docker-desktop
+drwxr-xr-x 4 root root  80 Dec 31 10:00 /mnt/wsl/docker-desktop-bind-mounts
+srw-rw---- 1 root docker 0 Dec 31 10:00 /var/run/docker.sock
+manu@Manasa:~/90-Days-of-DevOps$ docker --version
+
+docker info --format '{{.ServerVersion}}'
+
+kind get clusters
+Docker version 29.9.2, build a82e528
+
+^C
+day49
+opspulse
+manu@Manasa:~/90-Days-of-DevOps$ git --version
+
+docker --version
+
+kubectl version --client
+
+kind version
+
+helm version
+git version 2.47.3
+Docker version 29.9.2, build a82e528
+Client Version: v1.36.1
+Kustomize Version: v5.8.1
+kind v0.33.0 go1.26.7 linux/amd64
+version.BuildInfo{Version:"v4.3.3", GitCommit:"cd79a8946f4c14b5c153fe988f14d0b2fe32f11c", GitTreeState:"clean", GoVersion:"go1.27.4", KubeClientVersion:"v1.37"}
+manu@Manasa:~/90-Days-of-DevOps$ cd ~/90-Days-of-DevOps
+
+mkdir -p day60-gitops-argocd/{base,overlays/dev,overlays/prod,argocd}
+
+cd day60-gitops-argocd
+
+pwd
+
+find . -type d
+/home/manu/90-Days-of-DevOps/day60-gitops-argocd
+.
+./overlays
+./overlays/prod
+./overlays/dev
+./base
+./argocd
+manu@Manasa:~/90-Days-of-DevOps/day60-gitops-argocd$ ls -lrta
+total 20
+drwxrwxr-x  2 manu manu 4096 Dec 31 10:03 base
+drwxrwxr-x 13 manu manu 4096 Dec 31 10:03 ..
+drwxrwxr-x  4 manu manu 4096 Dec 31 10:03 overlays
+drwxrwxr-x  2 manu manu 4096 Dec 31 10:03 argocd
+drwxrwxr-x  5 manu manu 4096 Dec 31 10:03 .
+manu@Manasa:~/90-Days-of-DevOps/day60-gitops-argocd$ cd ../
+manu@Manasa:~/90-Days-of-DevOps$ rm -rf day60-gitops-argocd
+manu@Manasa:~/90-Days-of-DevOps$ mkdir Week9
+manu@Manasa:~/90-Days-of-DevOps$ cd Week9
+manu@Manasa:~/90-Days-of-DevOps/Week9$ mkdir -p day60-gitops-argocd/{base,overlays/dev,overlays/prod,argocd}
+
+cd day60-gitops-argocd
+
+pwd
+
+find . -type d
+/home/manu/90-Days-of-DevOps/Week9/day60-gitops-argocd
+.
+./overlays
+./overlays/prod
+./overlays/dev
+./base
+./argocd
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ cat > base/deployment.yaml <<'EOF'
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web-app
+  template:
+    metadata:
+      labels:
+        app: web-app
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.27-alpine
+          ports:
+            - containerPort: 80
+EOF
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ cat > base/service.yaml <<'EOF'
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-app
+spec:
+  selector:
+    app: web-app
+  ports:
+    - port: 80
+      targetPort: 80
+EOF
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ cat > base/kustomization.yaml <<'EOF'
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - deployment.yaml
+  - service.yaml
+EOF
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ ls -l base/
+
+cat base/deployment.yaml
+
+cat base/service.yaml
+
+cat base/kustomization.yaml
+
+kubectl kustomize base
+total 12
+-rw-rw-r-- 1 manu manu 324 Dec 31 10:06 deployment.yaml
+-rw-rw-r-- 1 manu manu 112 Dec 31 10:07 kustomization.yaml
+-rw-rw-r-- 1 manu manu 135 Dec 31 10:07 service.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web-app
+  template:
+    metadata:
+      labels:
+        app: web-app
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.27-alpine
+          ports:
+            - containerPort: 80
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-app
+spec:
+  selector:
+    app: web-app
+  ports:
+    - port: 80
+      targetPort: 80
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - deployment.yaml
+  - service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-app
+spec:
+  ports:
+  - port: 80
+    targetPort: 80
+  selector:
+    app: web-app
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web-app
+  template:
+    metadata:
+      labels:
+        app: web-app
+    spec:
+      containers:
+      - image: nginx:1.27-alpine
+        name: web
+        ports:
+        - containerPort: 80
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ ls -lrta
+total 20
+drwxrwxr-x 3 manu manu 4096 Dec 31 10:05 ..
+drwxrwxr-x 4 manu manu 4096 Dec 31 10:05 overlays
+drwxrwxr-x 2 manu manu 4096 Dec 31 10:05 argocd
+drwxrwxr-x 5 manu manu 4096 Dec 31 10:05 .
+drwxrwxr-x 2 manu manu 4096 Dec 31 10:07 base
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ cd base
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd/base$ ls -lrta
+total 20
+drwxrwxr-x 5 manu manu 4096 Dec 31 10:05 ..
+-rw-rw-r-- 1 manu manu  324 Dec 31 10:06 deployment.yaml
+-rw-rw-r-- 1 manu manu  135 Dec 31 10:07 service.yaml
+drwxrwxr-x 2 manu manu 4096 Dec 31 10:07 .
+-rw-rw-r-- 1 manu manu  112 Dec 31 10:07 kustomization.yaml
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd/base$ cd ../
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ cd ~/90-Days-of-DevOps/Week9/day60-gitops-argocd
+
+pwd
+/home/manu/90-Days-of-DevOps/Week9/day60-gitops-argocd
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ cat > overlays/dev/kustomization.yaml <<'EOF'
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namePrefix: dev-
+resources:
+  - ../../base
+patches:
+  - path: replica-patch.yaml
+EOF
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ cat > overlays/dev/replica-patch.yaml <<'EOF'
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-app
+spec:
+  replicas: 1
+EOF
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ cat > overlays/dev/replica-patch.yaml <<'EOF'
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-app
+spec:
+  replicas: 1
+EOF
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ cat > overlays/prod/kustomization.yaml <<'EOF'
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namePrefix: prod-
+resources:
+  - ../../base
+patches:
+  - path: replica-patch.yaml
+EOF
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ cat > overlays/prod/replica-patch.yaml <<'EOF'
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-app
+spec:
+  replicas: 3
+EOF
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ find . -type f | sort
+
+cat overlays/dev/kustomization.yaml
+
+cat overlays/dev/replica-patch.yaml
+
+cat overlays/prod/kustomization.yaml
+
+cat overlays/prod/replica-patch.yaml
+./base/deployment.yaml
+./base/kustomization.yaml
+./base/service.yaml
+./overlays/dev/kustomization.yaml
+./overlays/dev/replica-patch.yaml
+./overlays/prod/kustomization.yaml
+./overlays/prod/replica-patch.yaml
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namePrefix: dev-
+resources:
+  - ../../base
+patches:
+  - path: replica-patch.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-app
+spec:
+  replicas: 1
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namePrefix: prod-
+resources:
+  - ../../base
+patches:
+  - path: replica-patch.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-app
+spec:
+  replicas: 3
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ kubectl kustomize overlays/dev
+apiVersion: v1
+kind: Service
+metadata:
+  name: dev-web-app
+spec:
+  ports:
+  - port: 80
+    targetPort: 80
+  selector:
+    app: web-app
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dev-web-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web-app
+  template:
+    metadata:
+      labels:
+        app: web-app
+    spec:
+      containers:
+      - image: nginx:1.27-alpine
+        name: web
+        ports:
+        - containerPort: 80
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ kubectl kustomize overlays/prod
+apiVersion: v1
+kind: Service
+metadata:
+  name: prod-web-app
+spec:
+  ports:
+  - port: 80
+    targetPort: 80
+  selector:
+    app: web-app
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prod-web-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: web-app
+  template:
+    metadata:
+      labels:
+        app: web-app
+    spec:
+      containers:
+      - image: nginx:1.27-alpine
+        name: web
+        ports:
+        - containerPort: 80
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ diff -u <(kubectl kustomize overlays/dev) \
+        <(kubectl kustomize overlays/prod)
+--- /dev/fd/63  2026-12-31 10:24:19.795813858 +0000
++++ /dev/fd/62  2026-12-31 10:24:19.799815337 +0000
+@@ -1,7 +1,7 @@
+ apiVersion: v1
+ kind: Service
+ metadata:
+-  name: dev-web-app
++  name: prod-web-app
+ spec:
+   ports:
+   - port: 80
+@@ -12,9 +12,9 @@
+ apiVersion: apps/v1
+ kind: Deployment
+ metadata:
+-  name: dev-web-app
++  name: prod-web-app
+ spec:
+-  replicas: 1
++  replicas: 3
+   selector:
+     matchLabels:
+       app: web-app
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ cat base/deployment.yaml
+
+kubectl kustomize base
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web-app
+  template:
+    metadata:
+      labels:
+        app: web-app
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.27-alpine
+          ports:
+            - containerPort: 80
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-app
+spec:
+  ports:
+  - port: 80
+    targetPort: 80
+  selector:
+    app: web-app
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web-app
+  template:
+    metadata:
+      labels:
+        app: web-app
+    spec:
+      containers:
+      - image: nginx:1.27-alpine
+        name: web
+        ports:
+        - containerPort: 80
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ kubectl kustomize overlays/dev
+
+kubectl kustomize overlays/prod
+
+diff -u <(kubectl kustomize overlays/dev) \
+        <(kubectl kustomize overlays/prod)
+
+kubectl kustomize base
+apiVersion: v1
+kind: Service
+metadata:
+  name: dev-web-app
+spec:
+  ports:
+  - port: 80
+    targetPort: 80
+  selector:
+    app: web-app
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dev-web-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web-app
+  template:
+    metadata:
+      labels:
+        app: web-app
+    spec:
+      containers:
+      - image: nginx:1.27-alpine
+        name: web
+        ports:
+        - containerPort: 80
+apiVersion: v1
+kind: Service
+metadata:
+  name: prod-web-app
+spec:
+  ports:
+  - port: 80
+    targetPort: 80
+  selector:
+    app: web-app
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prod-web-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: web-app
+  template:
+    metadata:
+      labels:
+        app: web-app
+    spec:
+      containers:
+      - image: nginx:1.27-alpine
+        name: web
+        ports:
+        - containerPort: 80
+--- /dev/fd/63  2026-12-31 10:26:40.435765638 +0000
++++ /dev/fd/62  2026-12-31 10:26:40.447768139 +0000
+@@ -1,7 +1,7 @@
+ apiVersion: v1
+ kind: Service
+ metadata:
+-  name: dev-web-app
++  name: prod-web-app
+ spec:
+   ports:
+   - port: 80
+@@ -12,9 +12,9 @@
+ apiVersion: apps/v1
+ kind: Deployment
+ metadata:
+-  name: dev-web-app
++  name: prod-web-app
+ spec:
+-  replicas: 1
++  replicas: 3
+   selector:
+     matchLabels:
+       app: web-app
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-app
+spec:
+  ports:
+  - port: 80
+    targetPort: 80
+  selector:
+    app: web-app
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web-app
+  template:
+    metadata:
+      labels:
+        app: web-app
+    spec:
+      containers:
+      - image: nginx:1.27-alpine
+        name: web
+        ports:
+        - containerPort: 80
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ cat > argocd/application-dev.yaml <<'EOF'
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: web-app-dev
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/manasabitra1989/90-Days-of-DevOps.git
+    targetRevision: main
+    path: Week9/day60-gitops-argocd/overlays/dev
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: dev
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+EOF
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ cat argocd/application-dev.yaml
+
+find . -type f | sort
+
+git status --short
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: web-app-dev
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/manasabitra1989/90-Days-of-DevOps.git
+    targetRevision: main
+    path: Week9/day60-gitops-argocd/overlays/dev
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: dev
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+./argocd/application-dev.yaml
+./base/deployment.yaml
+./base/kustomization.yaml
+./base/service.yaml
+./overlays/dev/kustomization.yaml
+./overlays/dev/replica-patch.yaml
+./overlays/prod/kustomization.yaml
+./overlays/prod/replica-patch.yaml
+?? ../
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ kind get clusters
+
+kubectl config current-context
+
+kubectl config get-contexts
+
+docker ps --filter label=io.x-k8s.kind.cluster
+day49
+opspulse
+kind-opspulse
+CURRENT   NAME            CLUSTER         AUTHINFO        NAMESPACE
+          kind-day49      kind-day49      kind-day49
+*         kind-opspulse   kind-opspulse   kind-opspulse
+CONTAINER ID   IMAGE                   COMMAND                  CREATED       STATUS          PORTS                       NAMES
+df3559ea852a   kindest/node:v1.34.11   "/usr/local/bin/entr…"   2 weeks ago   Up 58 minutes   127.0.0.1:39521->6443/tcp   day49-control-plane
+3fda050835d6   kindest/node:v1.34.11   "/usr/local/bin/entr…"   5 weeks ago   Up 58 minutes   127.0.0.1:41177->6443/tcp   opspulse-control-plane
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ cd ~/90-Days-of-DevOps
+
+git status -sb
+
+git add Week9/day60-gitops-argocd/
+
+git diff --cached --stat
+
+git diff --cached --check
+## main...origin/main
+?? Week9/
+ Week9/day60-gitops-argocd/argocd/application-dev.yaml      | 20 ++++++++++++++++++++
+ Week9/day60-gitops-argocd/base/deployment.yaml             | 19 +++++++++++++++++++
+ Week9/day60-gitops-argocd/base/kustomization.yaml          |  5 +++++
+ Week9/day60-gitops-argocd/base/service.yaml                | 10 ++++++++++
+ Week9/day60-gitops-argocd/overlays/dev/kustomization.yaml  |  7 +++++++
+ Week9/day60-gitops-argocd/overlays/dev/replica-patch.yaml  |  6 ++++++
+ Week9/day60-gitops-argocd/overlays/prod/kustomization.yaml |  7 +++++++
+ Week9/day60-gitops-argocd/overlays/prod/replica-patch.yaml |  6 ++++++
+ 8 files changed, 80 insertions(+)
+manu@Manasa:~/90-Days-of-DevOps$ git commit -m "Day 60: GitOps configuration with Kustomize and ArgoCD"
+[main 1e32b40] Day 60: GitOps configuration with Kustomize and ArgoCD
+ 8 files changed, 80 insertions(+)
+ create mode 100644 Week9/day60-gitops-argocd/argocd/application-dev.yaml
+ create mode 100644 Week9/day60-gitops-argocd/base/deployment.yaml
+ create mode 100644 Week9/day60-gitops-argocd/base/kustomization.yaml
+ create mode 100644 Week9/day60-gitops-argocd/base/service.yaml
+ create mode 100644 Week9/day60-gitops-argocd/overlays/dev/kustomization.yaml
+ create mode 100644 Week9/day60-gitops-argocd/overlays/dev/replica-patch.yaml
+ create mode 100644 Week9/day60-gitops-argocd/overlays/prod/kustomization.yaml
+ create mode 100644 Week9/day60-gitops-argocd/overlays/prod/replica-patch.yaml
+manu@Manasa:~/90-Days-of-DevOps$ git push origin main
+Username for 'https://github.com': manasabitra1989
+Password for 'https://manasabitra1989@github.com':
+Enumerating objects: 18, done.
+Counting objects: 100% (18/18), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (15/15), done.
+Writing objects: 100% (17/17), 1.73 KiB | 104.00 KiB/s, done.
+Total 17 (delta 4), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (4/4), completed with 1 local object.
+To https://github.com/manasabitra1989/90-Days-of-DevOps.git
+   33247c4..1e32b40  main -> main
+manu@Manasa:~/90-Days-of-DevOps$ git status -sb
+
+git log -1 --oneline
+## main...origin/main
+1e32b40 (HEAD -> main, origin/main, origin/HEAD) Day 60: GitOps configuration with Kustomize and ArgoCD
+manu@Manasa:~/90-Days-of-DevOps$ free -h
+
+df -h /
+
+nproc
+
+docker stats --no-stream
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       2.1Gi        22Mi        14Mi       1.6Gi       1.5Gi
+Swap:          1.0Gi       511Mi       512Mi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  2.2G  954G   1% /
+4
+CONTAINER ID   NAME                     CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+df3559ea852a   day49-control-plane      115.92%   660.7MiB / 3.653GiB   17.66%    10.9kB / 10.5kB   152GB / 1.89GB   218
+3fda050835d6   opspulse-control-plane   178.68%   1.112GiB / 3.653GiB   30.43%    196kB / 85kB      244GB / 3.68GB   500
+manu@Manasa:~/90-Days-of-DevOps$ docker stop day49-control-plane opspulse-control-plane
+day49-control-plane
+opspulse-control-plane
+manu@Manasa:~/90-Days-of-DevOps$ docker ps -a --filter label=io.x-k8s.kind.cluster
+
+free -h
+
+docker stats --no-stream
+CONTAINER ID   IMAGE                   COMMAND                  CREATED       STATUS                        PORTS     NAMES
+df3559ea852a   kindest/node:v1.34.11   "/usr/local/bin/entr…"   2 weeks ago   Exited (137) 12 seconds ago             day49-control-plane
+3fda050835d6   kindest/node:v1.34.11   "/usr/local/bin/entr…"   5 weeks ago   Exited (137) 11 seconds ago             opspulse-control-plane
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.0Gi       856Mi       5.2Mi       1.9Gi       2.7Gi
+Swap:          1.0Gi       376Mi       647Mi
+manu@Manasa:~/90-Days-of-DevOps$ docker inspect \
+  --format '{{.Name}} ExitCode={{.State.ExitCode}} OOMKilled={{.State.OOMKilled}}' \
+  day49-control-plane opspulse-control-plane
+/day49-control-plane ExitCode=137 OOMKilled=false
+/opspulse-control-plane ExitCode=137 OOMKilled=false
+manu@Manasa:~/90-Days-of-DevOps$ docker images kindest/node
+                                                                                                                                         i Info →   U  In Use
+IMAGE                   ID             DISK USAGE   CONTENT SIZE   EXTRA
+kindest/node:v1.34.11   d5a15ef99125        903MB             0B    U
+kindest/node:v1.36.1    152b34afd8a2        914MB             0B    U
+manu@Manasa:~/90-Days-of-DevOps$ kind create cluster \
+  --name day60 \
+  --image kindest/node:v1.34.11 \
+  --wait 180s
+Creating cluster "day60" ...
+ ✓ Ensuring node image (kindest/node:v1.34.11) 🖼️
+ ✓ Preparing nodes 📦
+ ✓ Writing configuration 📜
+ ✓ Starting control-plane 🕹️
+ ✓ Installing CNI 🔌
+ ✓ Installing StorageClass 💾
+ ✓ Waiting ≤ 3m0s for control-plane = Ready ⏳
+ • Ready after 17s 💚
+Set kubectl context to "kind-day60"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-day60
+
+Have a question, bug, or feature request? Let us know! https://kind.sigs.k8s.io/#community 🙂
+manu@Manasa:~/90-Days-of-DevOps$ kind get clusters
+
+kubectl config current-context
+
+kubectl --context kind-day60 get nodes -o wide
+
+kubectl --context kind-day60 get pods -A
+
+free -h
+
+docker stats --no-stream
+day49
+day60
+opspulse
+kind-day60
+NAME                  STATUS   ROLES           AGE   VERSION    INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION                      CONTAINER-RUNTIME
+day60-control-plane   Ready    control-plane   55s   v1.34.11   172.18.0.2    <none>        Debian GNU/Linux 13 (trixie)   6.18.58.1-microsoft-standard-WSL2   containerd://2.3.4
+NAMESPACE            NAME                                          READY   STATUS    RESTARTS   AGE
+kube-system          coredns-66bc5c9577-m6qmw                      1/1     Running   0          46s
+kube-system          coredns-66bc5c9577-q4gsl                      1/1     Running   0          46s
+kube-system          etcd-day60-control-plane                      1/1     Running   0          51s
+kube-system          kindnet-ckjgg                                 1/1     Running   0          46s
+kube-system          kube-apiserver-day60-control-plane            1/1     Running   0          51s
+kube-system          kube-controller-manager-day60-control-plane   1/1     Running   0          51s
+kube-system          kube-proxy-grfs5                              1/1     Running   0          46s
+kube-system          kube-scheduler-day60-control-plane            1/1     Running   0          51s
+local-path-storage   local-path-provisioner-57f858859-lzvg8        1/1     Running   0          46s
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.5Gi        42Mi        13Mi       2.2Gi       2.1Gi
+Swap:          1.0Gi       360Mi       663Mi
+CONTAINER ID   NAME                  CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O       PIDS
+f2e2fcb92561   day60-control-plane   12.22%    1.065GiB / 3.653GiB   29.15%    12kB / 81.5kB   942MB / 689MB   227
+manu@Manasa:~/90-Days-of-DevOps$ kubectl --context kind-day60 create namespace argocd
+namespace/argocd created
+manu@Manasa:~/90-Days-of-DevOps$ kubectl --context kind-day60 apply -n argocd \
+  -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+customresourcedefinition.apiextensions.k8s.io/applications.argoproj.io created
+customresourcedefinition.apiextensions.k8s.io/appprojects.argoproj.io created
+serviceaccount/argocd-application-controller created
+serviceaccount/argocd-applicationset-controller created
+serviceaccount/argocd-dex-server created
+serviceaccount/argocd-notifications-controller created
+serviceaccount/argocd-redis created
+serviceaccount/argocd-repo-server created
+serviceaccount/argocd-server created
+role.rbac.authorization.k8s.io/argocd-application-controller created
+role.rbac.authorization.k8s.io/argocd-applicationset-controller created
+role.rbac.authorization.k8s.io/argocd-dex-server created
+role.rbac.authorization.k8s.io/argocd-notifications-controller created
+role.rbac.authorization.k8s.io/argocd-redis created
+role.rbac.authorization.k8s.io/argocd-server created
+clusterrole.rbac.authorization.k8s.io/argocd-application-controller created
+clusterrole.rbac.authorization.k8s.io/argocd-applicationset-controller created
+clusterrole.rbac.authorization.k8s.io/argocd-server created
+rolebinding.rbac.authorization.k8s.io/argocd-application-controller created
+rolebinding.rbac.authorization.k8s.io/argocd-applicationset-controller created
+rolebinding.rbac.authorization.k8s.io/argocd-dex-server created
+rolebinding.rbac.authorization.k8s.io/argocd-notifications-controller created
+rolebinding.rbac.authorization.k8s.io/argocd-redis created
+rolebinding.rbac.authorization.k8s.io/argocd-server created
+clusterrolebinding.rbac.authorization.k8s.io/argocd-application-controller created
+clusterrolebinding.rbac.authorization.k8s.io/argocd-applicationset-controller created
+clusterrolebinding.rbac.authorization.k8s.io/argocd-server created
+configmap/argocd-cm created
+configmap/argocd-cmd-params-cm created
+configmap/argocd-gpg-keys-cm created
+configmap/argocd-notifications-cm created
+configmap/argocd-rbac-cm created
+configmap/argocd-ssh-known-hosts-cm created
+configmap/argocd-tls-certs-cm created
+secret/argocd-notifications-secret created
+secret/argocd-secret created
+service/argocd-application-controller created
+service/argocd-applicationset-controller created
+service/argocd-dex-server created
+service/argocd-metrics created
+service/argocd-notifications-controller-metrics created
+service/argocd-redis created
+service/argocd-repo-server created
+service/argocd-server created
+service/argocd-server-metrics created
+deployment.apps/argocd-applicationset-controller created
+deployment.apps/argocd-dex-server created
+deployment.apps/argocd-notifications-controller created
+deployment.apps/argocd-redis created
+deployment.apps/argocd-repo-server created
+deployment.apps/argocd-server created
+statefulset.apps/argocd-application-controller created
+networkpolicy.networking.k8s.io/argocd-application-controller-network-policy created
+networkpolicy.networking.k8s.io/argocd-applicationset-controller-network-policy created
+networkpolicy.networking.k8s.io/argocd-dex-server-network-policy created
+networkpolicy.networking.k8s.io/argocd-notifications-controller-network-policy created
+networkpolicy.networking.k8s.io/argocd-redis-network-policy created
+networkpolicy.networking.k8s.io/argocd-repo-server-network-policy created
+networkpolicy.networking.k8s.io/argocd-server-network-policy created
+The CustomResourceDefinition "applicationsets.argoproj.io" is invalid: metadata.annotations: Too long: may not be more than 262144 bytes
+manu@Manasa:~/90-Days-of-DevOps$ kubectl --context kind-day60 get pods -n argocd -w
+NAME                                                READY   STATUS            RESTARTS   AGE
+argocd-application-controller-0                     0/1     Running           0          58s
+argocd-applicationset-controller-5f846bcd56-42h92   1/1     Running           0          59s
+argocd-dex-server-588cf778d7-4mkrf                  0/1     PodInitializing   0          59s
+argocd-notifications-controller-6565c6fc46-hcjrc    1/1     Running           0          59s
+argocd-redis-788c64995c-kptx7                       0/1     PodInitializing   0          59s
+argocd-repo-server-5457977c44-md7pb                 0/1     PodInitializing   0          59s
+argocd-server-8c58596c4-67r5m                       0/1     Running           0          58s
+argocd-redis-788c64995c-kptx7                       1/1     Running           0          73s
+argocd-application-controller-0                     1/1     Running           0          76s
+manu@Manasa:~/90-Days-of-DevOps$ kubectl --context kind-day60 get pods -n argocdcd
+
+kubectl --context kind-day60 get deployments -n argocd
+
+kubectl --context kind-day60 get statefulsets -n argocd
+
+kubectl --context kind-day60 get svc -n argocd
+
+kubectl --context kind-day60 get crd | grep argoproj.io
+
+free -h
+
+docker stats --no-stream
+NAME                                                READY   STATUS    RESTARTS   AGE
+argocd-application-controller-0                     1/1     Running   0          109s
+argocd-applicationset-controller-5f846bcd56-42h92   1/1     Running   0          110s
+argocd-dex-server-588cf778d7-4mkrf                  1/1     Running   0          110s
+argocd-notifications-controller-6565c6fc46-hcjrc    1/1     Running   0          110s
+argocd-redis-788c64995c-kptx7                       1/1     Running   0          110s
+argocd-repo-server-5457977c44-md7pb                 1/1     Running   0          110s
+argocd-server-8c58596c4-67r5m                       1/1     Running   0          109s
+NAME                               READY   UP-TO-DATE   AVAILABLE   AGE
+argocd-applicationset-controller   1/1     1            1           110s
+argocd-dex-server                  1/1     1            1           110s
+argocd-notifications-controller    1/1     1            1           110s
+argocd-redis                       1/1     1            1           110s
+argocd-repo-server                 1/1     1            1           110s
+argocd-server                      1/1     1            1           110s
+NAME                            READY   AGE
+argocd-application-controller   1/1     110s
+NAME                                      TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)                      AGE
+argocd-application-controller             ClusterIP   None            <none>        <none>                       111s
+argocd-applicationset-controller          ClusterIP   10.96.158.102   <none>        7000/TCP,8080/TCP            111s
+argocd-dex-server                         ClusterIP   10.96.87.197    <none>        5556/TCP,5557/TCP,5558/TCP   111s
+argocd-metrics                            ClusterIP   10.96.182.151   <none>        8082/TCP                     111s
+argocd-notifications-controller-metrics   ClusterIP   10.96.118.246   <none>        9001/TCP                     111s
+argocd-redis                              ClusterIP   10.96.98.156    <none>        6379/TCP                     111s
+argocd-repo-server                        ClusterIP   10.96.92.245    <none>        8081/TCP,8084/TCP            111s
+argocd-server                             ClusterIP   10.96.216.39    <none>        80/TCP,443/TCP               111s
+argocd-server-metrics                     ClusterIP   10.96.213.110   <none>        8083/TCP                     111s
+applications.argoproj.io   2026-12-31T11:15:20Z
+appprojects.argoproj.io    2026-12-31T11:15:21Z
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.8Gi        52Mi        11Mi       1.9Gi       1.8Gi
+Swap:          1.0Gi       371Mi       652Mi
+CONTAINER ID   NAME                  CPU %     MEM USAGE / LIMIT     MEM %     NET I/O        BLOCK I/O         PIDS
+f2e2fcb92561   day60-control-plane   27.73%    1.473GiB / 3.653GiB   40.32%    385MB / 16MB   2.13GB / 2.56GB   382
+manu@Manasa:~/90-Days-of-DevOps$ kubectl --context kind-day60 apply \
+  --server-side \
+  -n argocd \
+  -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+customresourcedefinition.apiextensions.k8s.io/applications.argoproj.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/applicationsets.argoproj.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/appprojects.argoproj.io serverside-applied
+serviceaccount/argocd-application-controller serverside-applied
+serviceaccount/argocd-applicationset-controller serverside-applied
+serviceaccount/argocd-dex-server serverside-applied
+serviceaccount/argocd-notifications-controller serverside-applied
+serviceaccount/argocd-redis serverside-applied
+serviceaccount/argocd-repo-server serverside-applied
+serviceaccount/argocd-server serverside-applied
+role.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+role.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+role.rbac.authorization.k8s.io/argocd-dex-server serverside-applied
+role.rbac.authorization.k8s.io/argocd-notifications-controller serverside-applied
+role.rbac.authorization.k8s.io/argocd-redis serverside-applied
+role.rbac.authorization.k8s.io/argocd-server serverside-applied
+clusterrole.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+clusterrole.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+clusterrole.rbac.authorization.k8s.io/argocd-server serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-dex-server serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-notifications-controller serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-redis serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-server serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/argocd-server serverside-applied
+configmap/argocd-cm serverside-applied
+configmap/argocd-cmd-params-cm serverside-applied
+configmap/argocd-gpg-keys-cm serverside-applied
+configmap/argocd-notifications-cm serverside-applied
+configmap/argocd-rbac-cm serverside-applied
+configmap/argocd-ssh-known-hosts-cm serverside-applied
+configmap/argocd-tls-certs-cm serverside-applied
+secret/argocd-notifications-secret serverside-applied
+secret/argocd-secret serverside-applied
+service/argocd-application-controller serverside-applied
+service/argocd-applicationset-controller serverside-applied
+service/argocd-dex-server serverside-applied
+service/argocd-metrics serverside-applied
+service/argocd-notifications-controller-metrics serverside-applied
+service/argocd-redis serverside-applied
+service/argocd-repo-server serverside-applied
+service/argocd-server serverside-applied
+service/argocd-server-metrics serverside-applied
+deployment.apps/argocd-dex-server serverside-applied
+deployment.apps/argocd-notifications-controller serverside-applied
+deployment.apps/argocd-redis serverside-applied
+deployment.apps/argocd-repo-server serverside-applied
+deployment.apps/argocd-server serverside-applied
+statefulset.apps/argocd-application-controller serverside-applied
+networkpolicy.networking.k8s.io/argocd-applicationset-controller-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-dex-server-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-notifications-controller-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-redis-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-server-network-policy serverside-applied
+Apply failed with 1 conflict: conflict with "kubectl-client-side-apply" using apps/v1: .spec.template.spec.containers[name="argocd-applicationset-controller"].env[name="NAMESPACE"].valueFrom.fieldRef
+Please review the fields above--they currently have other managers. Here
+are the ways you can resolve this warning:
+* If you intend to manage all of these fields, please re-run the apply
+  command with the `--force-conflicts` flag.
+* If you do not intend to manage all of the fields, please edit your
+  manifest to remove references to the fields that should keep their
+  current managers.
+* You may co-own fields by updating your manifest to match the existing
+  value; in this case, you'll become the manager if the other manager(s)
+  stop managing the field (remove it from their configuration).
+See https://kubernetes.io/docs/reference/using-api/server-side-apply/#conflicts
+Apply failed with 1 conflict: conflict with "kubectl-client-side-apply" using networking.k8s.io/v1: .spec.ingress
+Please review the fields above--they currently have other managers. Here
+are the ways you can resolve this warning:
+* If you intend to manage all of these fields, please re-run the apply
+  command with the `--force-conflicts` flag.
+* If you do not intend to manage all of the fields, please edit your
+  manifest to remove references to the fields that should keep their
+  current managers.
+* You may co-own fields by updating your manifest to match the existing
+  value; in this case, you'll become the manager if the other manager(s)
+  stop managing the field (remove it from their configuration).
+See https://kubernetes.io/docs/reference/using-api/server-side-apply/#conflicts
+Apply failed with 1 conflict: conflict with "kubectl-client-side-apply" using networking.k8s.io/v1: .spec.ingress
+Please review the fields above--they currently have other managers. Here
+are the ways you can resolve this warning:
+* If you intend to manage all of these fields, please re-run the apply
+  command with the `--force-conflicts` flag.
+* If you do not intend to manage all of the fields, please edit your
+  manifest to remove references to the fields that should keep their
+  current managers.
+* You may co-own fields by updating your manifest to match the existing
+  value; in this case, you'll become the manager if the other manager(s)
+  stop managing the field (remove it from their configuration).
+See https://kubernetes.io/docs/reference/using-api/server-side-apply/#conflicts
+manu@Manasa:~/90-Days-of-DevOps$ kubectl --context kind-day60 get crd | grep argoproj.io
+applications.argoproj.io      2026-12-31T11:15:20Z
+applicationsets.argoproj.io   2026-12-31T11:21:39Z
+appprojects.argoproj.io       2026-12-31T11:15:21Z
+manu@Manasa:~/90-Days-of-DevOps$ kubectl --context kind-day60 get pods -n argocd
+
+kubectl --context kind-day60 get deployments -n argocd
+
+kubectl --context kind-day60 get statefulsets -n argocd
+
+kubectl --context kind-day60 get applicationsets -n argocd
+NAME                                                READY   STATUS    RESTARTS        AGE
+argocd-application-controller-0                     1/1     Running   0               7m25s
+argocd-applicationset-controller-5f846bcd56-42h92   1/1     Running   2 (2m33s ago)   7m26s
+argocd-dex-server-588cf778d7-4mkrf                  1/1     Running   0               7m26s
+argocd-notifications-controller-6565c6fc46-hcjrc    1/1     Running   0               7m26s
+argocd-redis-788c64995c-kptx7                       1/1     Running   0               7m26s
+argocd-repo-server-5457977c44-md7pb                 1/1     Running   0               7m26s
+argocd-server-8c58596c4-67r5m                       1/1     Running   0               7m25s
+NAME                               READY   UP-TO-DATE   AVAILABLE   AGE
+argocd-applicationset-controller   1/1     1            1           7m26s
+argocd-dex-server                  1/1     1            1           7m26s
+argocd-notifications-controller    1/1     1            1           7m26s
+argocd-redis                       1/1     1            1           7m26s
+argocd-repo-server                 1/1     1            1           7m26s
+argocd-server                      1/1     1            1           7m26s
+NAME                            READY   AGE
+argocd-application-controller   1/1     7m26s
+No resources found in argocd namespace.
+manu@Manasa:~/90-Days-of-DevOps$ kubectl --context kind-day60 logs \
+  -n argocd \
+  deployment/argocd-applicationset-controller \
+  --previous --tail=30
+{"level":"info","msg":"Starting manager","time":"2026-12-31T11:18:16Z"}
+{"level":"info","logger":"controller-runtime.metrics","msg":"Starting metrics server","time":"2026-12-31T11:18:16Z"}
+{"addr":"[::]:8081","level":"info","msg":"starting server","name":"health probe","time":"2026-12-31T11:18:16Z"}
+{"bindAddress":":8080","level":"info","logger":"controller-runtime.metrics","msg":"Serving metrics server","secure":false,"time":"2026-12-31T11:18:16Z"}
+{"controller":"applicationset","controllerGroup":"argoproj.io","controllerKind":"ApplicationSet","level":"info","msg":"Starting EventSource","source":"kind source: *v1.Secret","time":"2026-12-31T11:18:16Z"}
+{"controller":"applicationset","controllerGroup":"argoproj.io","controllerKind":"ApplicationSet","level":"info","msg":"Starting EventSource","source":"kind source: *v1alpha1.Application","time":"2026-12-31T11:18:16Z"}
+{"controller":"applicationset","controllerGroup":"argoproj.io","controllerKind":"ApplicationSet","level":"info","msg":"Starting EventSource","source":"kind source: *v1alpha1.ApplicationSet","time":"2026-12-31T11:18:16Z"}
+{"error":"failed to get restmapping: no matches for kind \"ApplicationSet\" in version \"argoproj.io/v1alpha1\"","kind":"ApplicationSet.argoproj.io","level":"error","logger":"controller-runtime.source.Kind","msg":"if kind is a CRD, it should be installed before calling Start","time":"2026-12-31T11:18:16Z"}
+{"error":"failed to get restmapping: no matches for kind \"ApplicationSet\" in version \"argoproj.io/v1alpha1\"","kind":"ApplicationSet.argoproj.io","level":"error","logger":"controller-runtime.source.Kind","msg":"if kind is a CRD, it should be installed before calling Start","time":"2026-12-31T11:18:26Z"}
+{"error":"failed to get restmapping: no matches for kind \"ApplicationSet\" in version \"argoproj.io/v1alpha1\"","kind":"ApplicationSet.argoproj.io","level":"error","logger":"controller-runtime.source.Kind","msg":"if kind is a CRD, it should be installed before calling Start","time":"2026-12-31T11:18:36Z"}
+{"error":"failed to get restmapping: no matches for kind \"ApplicationSet\" in version \"argoproj.io/v1alpha1\"","kind":"ApplicationSet.argoproj.io","level":"error","logger":"controller-runtime.source.Kind","msg":"if kind is a CRD, it should be installed before calling Start","time":"2026-12-31T11:18:46Z"}
+{"error":"failed to get restmapping: no matches for kind \"ApplicationSet\" in version \"argoproj.io/v1alpha1\"","kind":"ApplicationSet.argoproj.io","level":"error","logger":"controller-runtime.source.Kind","msg":"if kind is a CRD, it should be installed before calling Start","time":"2026-12-31T11:18:56Z"}
+{"error":"failed to get restmapping: no matches for kind \"ApplicationSet\" in version \"argoproj.io/v1alpha1\"","kind":"ApplicationSet.argoproj.io","level":"error","logger":"controller-runtime.source.Kind","msg":"if kind is a CRD, it should be installed before calling Start","time":"2026-12-31T11:19:06Z"}
+{"error":"failed to get restmapping: no matches for kind \"ApplicationSet\" in version \"argoproj.io/v1alpha1\"","kind":"ApplicationSet.argoproj.io","level":"error","logger":"controller-runtime.source.Kind","msg":"if kind is a CRD, it should be installed before calling Start","time":"2026-12-31T11:19:16Z"}
+{"error":"failed to get restmapping: no matches for kind \"ApplicationSet\" in version \"argoproj.io/v1alpha1\"","kind":"ApplicationSet.argoproj.io","level":"error","logger":"controller-runtime.source.Kind","msg":"if kind is a CRD, it should be installed before calling Start","time":"2026-12-31T11:19:26Z"}
+{"error":"failed to get restmapping: no matches for kind \"ApplicationSet\" in version \"argoproj.io/v1alpha1\"","kind":"ApplicationSet.argoproj.io","level":"error","logger":"controller-runtime.source.Kind","msg":"if kind is a CRD, it should be installed before calling Start","time":"2026-12-31T11:19:36Z"}
+{"error":"failed to get restmapping: no matches for kind \"ApplicationSet\" in version \"argoproj.io/v1alpha1\"","kind":"ApplicationSet.argoproj.io","level":"error","logger":"controller-runtime.source.Kind","msg":"if kind is a CRD, it should be installed before calling Start","time":"2026-12-31T11:19:46Z"}
+{"error":"failed to get restmapping: no matches for kind \"ApplicationSet\" in version \"argoproj.io/v1alpha1\"","kind":"ApplicationSet.argoproj.io","level":"error","logger":"controller-runtime.source.Kind","msg":"if kind is a CRD, it should be installed before calling Start","time":"2026-12-31T11:19:56Z"}
+{"error":"failed to get restmapping: no matches for kind \"ApplicationSet\" in version \"argoproj.io/v1alpha1\"","kind":"ApplicationSet.argoproj.io","level":"error","logger":"controller-runtime.source.Kind","msg":"if kind is a CRD, it should be installed before calling Start","time":"2026-12-31T11:20:06Z"}
+{"controller":"applicationset","controllerGroup":"argoproj.io","controllerKind":"ApplicationSet","error":"failed to wait for applicationset caches to sync kind source: *v1alpha1.ApplicationSet: timed out waiting for cache to be synced for kind source: *v1alpha1.ApplicationSet","level":"error","msg":"Could not wait for Cache to sync","source":"kind source: *v1alpha1.ApplicationSet","time":"2026-12-31T11:20:16Z"}
+{"level":"info","msg":"Stopping and waiting for non leader election runnables","time":"2026-12-31T11:20:16Z"}
+{"level":"info","msg":"Stopping and waiting for warmup runnables","time":"2026-12-31T11:20:16Z"}
+{"level":"info","msg":"Stopping and waiting for leader election runnables","time":"2026-12-31T11:20:16Z"}
+{"level":"info","msg":"Stopping and waiting for caches","time":"2026-12-31T11:20:16Z"}
+{"level":"info","msg":"Stopping and waiting for webhooks","time":"2026-12-31T11:20:16Z"}
+{"level":"info","msg":"Stopping and waiting for HTTP servers","time":"2026-12-31T11:20:16Z"}
+{"level":"info","logger":"controller-runtime.metrics","msg":"Shutting down metrics server with timeout of 1 minute","time":"2026-12-31T11:20:16Z"}
+{"addr":"[::]:8081","level":"info","msg":"shutting down server","name":"health probe","time":"2026-12-31T11:20:16Z"}
+{"level":"info","msg":"Wait completed, proceeding to shutdown the manager","time":"2026-12-31T11:20:16Z"}
+{"level":"error","msg":"failed to wait for applicationset caches to sync kind source: *v1alpha1.ApplicationSet: timed out waiting for cache to be synced for kind source: *v1alpha1.ApplicationSetproblem running manager","time":"2026-12-31T11:20:16Z"}
+manu@Manasa:~/90-Days-of-DevOps$ kubectl --context kind-day60 logs \
+  -n argocd \
+  deployment/argocd-applicationset-controller \
+  --tail=30
+{"built":"2026-12-15T17:16:43Z","commit":"803c55c4f03d8800ec228b9c24dd302c23df2ec1","level":"info","msg":"ArgoCD ApplicationSet Controller is starting","namespace":"argocd","time":"2026-12-31T11:20:33Z","version":"v3.6.7"}
+{"level":"info","msg":"Starting configmap/secret informers","time":"2026-12-31T11:20:33Z"}
+{"level":"info","msg":"Configmap/secret informer synced","time":"2026-12-31T11:20:33Z"}
+{"level":"info","msg":"Cluster cache informer synced","time":"2026-12-31T11:20:33Z"}
+{"level":"info","msg":"Loading TLS configuration from secret argocd/argocd-secret","time":"2026-12-31T11:20:33Z"}
+{"level":"warning","msg":"GHCR webhook secret is not configured; incoming webhook events will not be validated","time":"2026-12-31T11:20:33Z"}
+{"level":"info","msg":"Starting webhook server :7000","time":"2026-12-31T11:20:33Z"}
+{"level":"info","msg":"Starting manager","time":"2026-12-31T11:20:33Z"}
+{"level":"info","logger":"controller-runtime.metrics","msg":"Starting metrics server","time":"2026-12-31T11:20:33Z"}
+{"addr":"[::]:8081","level":"info","msg":"starting server","name":"health probe","time":"2026-12-31T11:20:33Z"}
+{"bindAddress":":8080","level":"info","logger":"controller-runtime.metrics","msg":"Serving metrics server","secure":false,"time":"2026-12-31T11:20:33Z"}
+{"controller":"applicationset","controllerGroup":"argoproj.io","controllerKind":"ApplicationSet","level":"info","msg":"Starting EventSource","source":"kind source: *v1alpha1.ApplicationSet","time":"2026-12-31T11:20:33Z"}
+{"controller":"applicationset","controllerGroup":"argoproj.io","controllerKind":"ApplicationSet","level":"info","msg":"Starting EventSource","source":"kind source: *v1.Secret","time":"2026-12-31T11:20:33Z"}
+{"controller":"applicationset","controllerGroup":"argoproj.io","controllerKind":"ApplicationSet","level":"info","msg":"Starting EventSource","source":"kind source: *v1alpha1.Application","time":"2026-12-31T11:20:33Z"}
+{"error":"failed to get restmapping: no matches for kind \"ApplicationSet\" in version \"argoproj.io/v1alpha1\"","kind":"ApplicationSet.argoproj.io","level":"error","logger":"controller-runtime.source.Kind","msg":"if kind is a CRD, it should be installed before calling Start","time":"2026-12-31T11:20:33Z"}
+{"error":"failed to get restmapping: no matches for kind \"ApplicationSet\" in version \"argoproj.io/v1alpha1\"","kind":"ApplicationSet.argoproj.io","level":"error","logger":"controller-runtime.source.Kind","msg":"if kind is a CRD, it should be installed before calling Start","time":"2026-12-31T11:20:43Z"}
+{"error":"failed to get restmapping: no matches for kind \"ApplicationSet\" in version \"argoproj.io/v1alpha1\"","kind":"ApplicationSet.argoproj.io","level":"error","logger":"controller-runtime.source.Kind","msg":"if kind is a CRD, it should be installed before calling Start","time":"2026-12-31T11:20:53Z"}
+{"error":"failed to get restmapping: no matches for kind \"ApplicationSet\" in version \"argoproj.io/v1alpha1\"","kind":"ApplicationSet.argoproj.io","level":"error","logger":"controller-runtime.source.Kind","msg":"if kind is a CRD, it should be installed before calling Start","time":"2026-12-31T11:21:03Z"}
+{"error":"failed to get restmapping: no matches for kind \"ApplicationSet\" in version \"argoproj.io/v1alpha1\"","kind":"ApplicationSet.argoproj.io","level":"error","logger":"controller-runtime.source.Kind","msg":"if kind is a CRD, it should be installed before calling Start","time":"2026-12-31T11:21:13Z"}
+{"error":"failed to get restmapping: no matches for kind \"ApplicationSet\" in version \"argoproj.io/v1alpha1\"","kind":"ApplicationSet.argoproj.io","level":"error","logger":"controller-runtime.source.Kind","msg":"if kind is a CRD, it should be installed before calling Start","time":"2026-12-31T11:21:23Z"}
+{"error":"failed to get restmapping: no matches for kind \"ApplicationSet\" in version \"argoproj.io/v1alpha1\"","kind":"ApplicationSet.argoproj.io","level":"error","logger":"controller-runtime.source.Kind","msg":"if kind is a CRD, it should be installed before calling Start","time":"2026-12-31T11:21:33Z"}
+{"level":"info","msg":"Loading TLS configuration from secret argocd/argocd-secret","time":"2026-12-31T11:21:43Z"}
+{"level":"info","msg":"Loading TLS configuration from secret argocd/argocd-secret","time":"2026-12-31T11:21:43Z"}
+{"level":"info","msg":"Loading TLS configuration from secret argocd/argocd-secret","time":"2026-12-31T11:21:43Z"}
+{"error":"failed to get restmapping: no matches for kind \"ApplicationSet\" in version \"argoproj.io/v1alpha1\"","kind":"ApplicationSet.argoproj.io","level":"error","logger":"controller-runtime.source.Kind","msg":"if kind is a CRD, it should be installed before calling Start","time":"2026-12-31T11:21:43Z"}
+{"level":"info","msg":"Loading TLS configuration from secret argocd/argocd-secret","time":"2026-12-31T11:21:43Z"}
+{"controller":"applicationset","controllerGroup":"argoproj.io","controllerKind":"ApplicationSet","level":"info","msg":"Starting Controller","time":"2026-12-31T11:21:53Z"}
+{"controller":"applicationset","controllerGroup":"argoproj.io","controllerKind":"ApplicationSet","level":"info","msg":"Starting workers","time":"2026-12-31T11:21:53Z","worker count":10}
+manu@Manasa:~/90-Days-of-DevOps$ kubectl --context kind-day60 wait \
+  --for=condition=Established \
+  crd/applications.argoproj.io \
+  crd/applicationsets.argoproj.io \
+  crd/appprojects.argoproj.io \
+  --timeout=60s
+customresourcedefinition.apiextensions.k8s.io/applications.argoproj.io condition met
+customresourcedefinition.apiextensions.k8s.io/applicationsets.argoproj.io condition met
+customresourcedefinition.apiextensions.k8s.io/appprojects.argoproj.io condition met
+manu@Manasa:~/90-Days-of-DevOps$ kubectl --context kind-day60 get applications -n argocd
+
+kubectl --context kind-day60 get appprojects -n argocd
+
+kubectl --context kind-day60 get namespaces
+No resources found in argocd namespace.
+NAME      AGE
+default   9m45s
+NAME                 STATUS   AGE
+argocd               Active   11m
+default              Active   16m
+kube-node-lease      Active   16m
+kube-public          Active   16m
+kube-system          Active   16m
+local-path-storage   Active   16m
+manu@Manasa:~/90-Days-of-DevOps$ cd ~/90-Days-of-DevOps/Week9/day60-gitops-argocd
+
+kubectl --context kind-day60 apply \
+  -f argocd/application-dev.yaml
+application.argoproj.io/web-app-dev created
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ kubectl --context kind-day60 get applications \
+  -n argocd -w
+NAME          SYNC STATUS   HEALTH STATUS
+web-app-dev
+web-app-dev
+web-app-dev
+web-app-dev   OutOfSync     Missing
+web-app-dev   OutOfSync     Missing
+web-app-dev   OutOfSync     Healthy
+web-app-dev   OutOfSync     Healthy
+web-app-dev   OutOfSync     Healthy
+web-app-dev   Synced        Progressing
+web-app-dev   Synced        Progressing
+web-app-dev   Synced        Healthy
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ kubectl --context kind-day60 get namespace devev
+
+kubectl --context kind-day60 get all -n dev
+
+kubectl --context kind-day60 get application \
+  web-app-dev -n argocd -o wide
+NAME   STATUS   AGE
+dev    Active   23s
+NAME                               READY   STATUS    RESTARTS   AGE
+pod/dev-web-app-6b489df5f5-sxsn4   1/1     Running   0          22s
+
+NAME                  TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+service/dev-web-app   ClusterIP   10.96.157.246   <none>        80/TCP    23s
+
+NAME                          READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/dev-web-app   1/1     1            1           22s
+
+NAME                                     DESIRED   CURRENT   READY   AGE
+replicaset.apps/dev-web-app-6b489df5f5   1         1         1       22s
+NAME          SYNC STATUS   HEALTH STATUS   REVISION                                   PROJECT
+web-app-dev   Synced        Healthy         1e32b40b62ff69df1dc668cd1de57a34f6856be0   default
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ kubectl --context kind-day60 -n argocd \
+  get secret argocd-initial-admin-secret \
+  -o jsonpath="{.data.password}" | base64 -d
+
+echo
+XXXXXXXXXXXX
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ kubectl --context kind-day60 \
+  port-forward svc/argocd-server \
+  -n argocd 8080:443
+Forwarding from 127.0.0.1:8080 -> 8080
+Forwarding from [::1]:8080 -> 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+
+============================================
+
+
+manu@Manasa:~$ kubectl --context kind-day60 \
+  scale deployment dev-web-app \
+  -n dev --replicas=4
+deployment.apps/dev-web-app scaled
+manu@Manasa:~$
+
+
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ kubectl --context kind-day60 \ \
+  get deployment dev-web-app -n dev -w
+NAME          READY   UP-TO-DATE   AVAILABLE   AGE
+dev-web-app   1/1     1            1           10m
+dev-web-app   1/4     1            1           10m
+dev-web-app   1/4     1            1           10m
+dev-web-app   1/4     1            1           10m
+dev-web-app   1/4     4            1           10m
+dev-web-app   1/1     4            1           10m
+dev-web-app   1/1     4            1           10m
+dev-web-app   1/1     4            1           10m
+dev-web-app   1/1     1            1           10m
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ kubectl --context kind-day60 \ \
+  get deployment dev-web-app -n dev
+
+kubectl --context kind-day60 \
+  get pods -n dev
+
+kubectl --context kind-day60 \
+  get applications -n argocd
+NAME          READY   UP-TO-DATE   AVAILABLE   AGE
+dev-web-app   1/1     1            1           11m
+NAME                           READY   STATUS    RESTARTS   AGE
+dev-web-app-6b489df5f5-sxsn4   1/1     Running   0          11m
+NAME          SYNC STATUS   HEALTH STATUS
+web-app-dev   Synced        Healthy
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ cd ~/90-Days-of-DevOps/Week9/day60-gitops-argocd
+
+helm version
+
+helm create demo-chart
+
+find demo-chart -type f | sort
+version.BuildInfo{Version:"v4.3.3", GitCommit:"cd79a8946f4c14b5c153fe988f14d0b2fe32f11c", GitTreeState:"clean", GoVersion:"go1.27.4", KubeClientVersion:"v1.37"}
+Creating demo-chart
+demo-chart/Chart.yaml
+demo-chart/.helmignore
+demo-chart/templates/deployment.yaml
+demo-chart/templates/_helpers.tpl
+demo-chart/templates/hpa.yaml
+demo-chart/templates/httproute.yaml
+demo-chart/templates/ingress.yaml
+demo-chart/templates/NOTES.txt
+demo-chart/templates/serviceaccount.yaml
+demo-chart/templates/service.yaml
+demo-chart/templates/tests/test-connection.yaml
+demo-chart/values.yaml
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ cat demo-chart/Chart.yaml
+apiVersion: v2
+name: demo-chart
+description: A Helm chart for Kubernetes
+
+# A chart can be either an 'application' or a 'library' chart.
+#
+# Application charts are a collection of templates that can be packaged into versioned archives
+# to be deployed.
+#
+# Library charts provide useful utilities or functions for the chart developer. They're included as
+# a dependency of application charts to inject those utilities and functions into the rendering
+# pipeline. Library charts do not define any templates and therefore cannot be deployed.
+type: application
+
+# This is the chart version. This version number should be incremented each time you make changes
+# to the chart and its templates, including the app version.
+# Versions are expected to follow Semantic Versioning (https://semver.org/)
+version: 0.1.0
+
+# This is the version number of the application being deployed. This version number should be
+# incremented each time you make changes to the application. Versions are not expected to
+# follow Semantic Versioning. They should reflect the version the application is using.
+# It is recommended to use it with quotes.
+appVersion: "1.16.0"
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ cat demo-chart/values.yaml
+# Default values for demo-chart.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+# This will set the replicaset count more information can be found here: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/
+replicaCount: 1
+
+# This sets the container image more information can be found here: https://kubernetes.io/docs/concepts/containers/images/
+image:
+  repository: nginx
+  # This sets the pull policy for images.
+  pullPolicy: IfNotPresent
+  # Overrides the image tag whose default is the chart appVersion.
+  tag: ""
+
+# This is for the secrets for pulling an image from a private repository more information can be found here: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/
+imagePullSecrets: []
+# This is to override the chart name.
+nameOverride: ""
+fullnameOverride: ""
+
+# This section builds out the service account more information can be found here: https://kubernetes.io/docs/concepts/security/service-accounts/
+serviceAccount:
+  # Specifies whether a service account should be created.
+  create: true
+  # Automatically mount a ServiceAccount's API credentials?
+  automount: true
+  # Annotations to add to the service account.
+  annotations: {}
+  # The name of the service account to use.
+  # If not set and create is true, a name is generated using the fullname template.
+  name: ""
+
+# This is for setting Kubernetes Annotations to a Pod.
+# For more information checkout: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/
+podAnnotations: {}
+# This is for setting Kubernetes Labels to a Pod.
+# For more information checkout: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/
+podLabels: {}
+
+podSecurityContext: {}
+  # fsGroup: 2000
+
+securityContext: {}
+  # capabilities:
+  #   drop:
+  #   - ALL
+  # readOnlyRootFilesystem: true
+  # runAsNonRoot: true
+  # runAsUser: 1000
+
+# This is for setting up a service more information can be found here: https://kubernetes.io/docs/concepts/services-networking/service/
+service:
+  # This sets the service type more information can be found here: https://kubernetes.io/docs/concepts/services-networking/service/#publishing-services-service-types
+  type: ClusterIP
+  # This sets the ports more information can be found here: https://kubernetes.io/docs/concepts/services-networking/service/#field-spec-ports
+  port: 80
+
+# This block is for setting up the ingress for more information can be found here: https://kubernetes.io/docs/concepts/services-networking/ingress/
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+    # kubernetes.io/ingress.class: nginx
+    # kubernetes.io/tls-acme: "true"
+  hosts:
+    - host: chart-example.local
+      paths:
+        - path: /
+          pathType: ImplementationSpecific
+  tls: []
+    # - secretName: chart-example-tls
+    #   hosts:
+    #     - chart-example.local
+
+# -- Expose the service via gateway-api HTTPRoute
+# Requires Gateway API resources and suitable controller installed within the cluster
+# (see: https://gateway-api.sigs.k8s.io/guides/)
+httpRoute:
+  # HTTPRoute enabled.
+  enabled: false
+  # HTTPRoute annotations.
+  annotations: {}
+  # Which Gateways this Route is attached to.
+  parentRefs:
+  - name: gateway
+    sectionName: http
+    # namespace: default
+  # Hostnames matching HTTP header.
+  hostnames:
+  - chart-example.local
+  # List of rules and filters applied.
+  rules:
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /headers
+  #   filters:
+  #   - type: RequestHeaderModifier
+  #     requestHeaderModifier:
+  #       set:
+  #       - name: My-Overwrite-Header
+  #         value: this-is-the-only-value
+  #       remove:
+  #       - User-Agent
+  # - matches:
+  #   - path:
+  #       type: PathPrefix
+  #       value: /echo
+  #     headers:
+  #     - name: version
+  #       value: v2
+
+resources: {}
+  # We usually recommend not to specify default resources and to leave this as a conscious
+  # choice for the user. This also increases chances charts run on environments with little
+  # resources, such as Minikube. If you do want to specify resources, uncomment the following
+  # lines, adjust them as necessary, and remove the curly braces after 'resources:'.
+  # limits:
+  #   cpu: 100m
+  #   memory: 128Mi
+  # requests:
+  #   cpu: 100m
+  #   memory: 128Mi
+
+# This is to setup the liveness and readiness probes more information can be found here: https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/
+livenessProbe:
+  httpGet:
+    path: /
+    port: http
+readinessProbe:
+  httpGet:
+    path: /
+    port: http
+
+# This section is for setting up autoscaling more information can be found here: https://kubernetes.io/docs/concepts/workloads/autoscaling/
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 100
+  targetCPUUtilizationPercentage: 80
+  # targetMemoryUtilizationPercentage: 80
+
+# Additional volumes on the output Deployment definition.
+volumes: []
+  # - name: foo
+  #   secret:
+  #     secretName: mysecret
+  #     optional: false
+
+# Additional volumeMounts on the output Deployment definition.
+volumeMounts: []
+  # - name: foo
+  #   mountPath: "/etc/foo"
+  #   readOnly: true
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ cat demo-chart/templates/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "demo-chart.fullname" . }}
+  labels:
+    {{- include "demo-chart.labels" . | nindent 4 }}
+spec:
+  {{- if not .Values.autoscaling.enabled }}
+  replicas: {{ .Values.replicaCount }}
+  {{- end }}
+  selector:
+    matchLabels:
+      {{- include "demo-chart.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      {{- with .Values.podAnnotations }}
+      annotations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      labels:
+        {{- include "demo-chart.labels" . | nindent 8 }}
+        {{- with .Values.podLabels }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+    spec:
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      serviceAccountName: {{ include "demo-chart.serviceAccountName" . }}
+      {{- with .Values.podSecurityContext }}
+      securityContext:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: {{ .Chart.Name }}
+          {{- with .Values.securityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: {{ .Values.service.port }}
+              protocol: TCP
+          {{- with .Values.livenessProbe }}
+          livenessProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.readinessProbe }}
+          readinessProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.resources }}
+          resources:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.volumeMounts }}
+          volumeMounts:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+      {{- with .Values.volumes }}
+      volumes:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ helm lint demo-chart
+==> Linting demo-chart
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ helm template demo-release ./demo-chart --set replicaCount=2
+---
+# Source: demo-chart/templates/serviceaccount.yaml
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: demo-release-demo-chart
+  labels:
+    helm.sh/chart: demo-chart-0.1.0
+    app.kubernetes.io/name: demo-chart
+    app.kubernetes.io/instance: demo-release
+    app.kubernetes.io/version: "1.16.0"
+    app.kubernetes.io/managed-by: Helm
+automountServiceAccountToken: true
+
+---
+# Source: demo-chart/templates/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: demo-release-demo-chart
+  labels:
+    helm.sh/chart: demo-chart-0.1.0
+    app.kubernetes.io/name: demo-chart
+    app.kubernetes.io/instance: demo-release
+    app.kubernetes.io/version: "1.16.0"
+    app.kubernetes.io/managed-by: Helm
+spec:
+  type: ClusterIP
+  ports:
+    - port: 80
+      targetPort: http
+      protocol: TCP
+      name: http
+  selector:
+    app.kubernetes.io/name: demo-chart
+    app.kubernetes.io/instance: demo-release
+
+---
+# Source: demo-chart/templates/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: demo-release-demo-chart
+  labels:
+    helm.sh/chart: demo-chart-0.1.0
+    app.kubernetes.io/name: demo-chart
+    app.kubernetes.io/instance: demo-release
+    app.kubernetes.io/version: "1.16.0"
+    app.kubernetes.io/managed-by: Helm
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: demo-chart
+      app.kubernetes.io/instance: demo-release
+  template:
+    metadata:
+      labels:
+        helm.sh/chart: demo-chart-0.1.0
+        app.kubernetes.io/name: demo-chart
+        app.kubernetes.io/instance: demo-release
+        app.kubernetes.io/version: "1.16.0"
+        app.kubernetes.io/managed-by: Helm
+    spec:
+      serviceAccountName: demo-release-demo-chart
+      containers:
+        - name: demo-chart
+          image: "nginx:1.16.0"
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 80
+              protocol: TCP
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+---
+# Source: demo-chart/templates/tests/test-connection.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: "demo-release-demo-chart-test-connection"
+  labels:
+    helm.sh/chart: demo-chart-0.1.0
+    app.kubernetes.io/name: demo-chart
+    app.kubernetes.io/instance: demo-release
+    app.kubernetes.io/version: "1.16.0"
+    app.kubernetes.io/managed-by: Helm
+  annotations:
+    "helm.sh/hook": test
+spec:
+  containers:
+    - name: wget
+      image: busybox
+      command: ['wget']
+      args: ['demo-release-demo-chart:80']
+  restartPolicy: Never
+
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ helm template demo-release ./demo-chart \
+  --set replicaCount=2 | grep -A 2 'replicas:'
+  replicas: 2
+  selector:
+    matchLabels:
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ cd ~/90-Days-of-DevOps/Week9/day60-gitops-argocd
+
+kubectl --context kind-day60 delete \
+  -f argocd/application-dev.yaml
+application.argoproj.io "web-app-dev" deleted from argocd namespace
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ kubectl --context kind-day60 get applications -n argocd
+
+kubectl --context kind-day60 get all -n dev
+No resources found in argocd namespace.
+NAME                               READY   STATUS    RESTARTS   AGE
+pod/dev-web-app-6b489df5f5-sxsn4   1/1     Running   0          24m
+
+NAME                  TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+service/dev-web-app   ClusterIP   10.96.157.246   <none>        80/TCP    24m
+
+NAME                          READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/dev-web-app   1/1     1            1           24m
+
+NAME                                     DESIRED   CURRENT   READY   AGE
+replicaset.apps/dev-web-app-6b489df5f5   1         1         1       24m
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ kubectl --context kind-day60 delete namespace dev
+namespace "dev" deleted
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ kubectl --context kind-day60 get all -n dev
+No resources found in dev namespace.
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ kind delete cluster --name day60
+Deleting cluster "day60" ...
+Deleted nodes: ["day60-control-plane"]
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ rm -r ./demo-chart
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$ kind get clusters
+
+kubectl config get-contexts
+
+docker ps -a --filter label=io.x-k8s.kind.cluster
+
+free -h
+
+find . -type f | sort
+
+git status -sb
+day49
+opspulse
+CURRENT   NAME            CLUSTER         AUTHINFO        NAMESPACE
+          kind-day49      kind-day49      kind-day49
+          kind-opspulse   kind-opspulse   kind-opspulse
+CONTAINER ID   IMAGE                   COMMAND                  CREATED       STATUS                        PORTS     NAMES
+df3559ea852a   kindest/node:v1.34.11   "/usr/local/bin/entr…"   2 weeks ago   Exited (137) 45 minutes ago             day49-control-plane
+3fda050835d6   kindest/node:v1.34.11   "/usr/local/bin/entr…"   5 weeks ago   Exited (137) 45 minutes ago             opspulse-control-plane
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.1Gi       1.3Gi       7.5Mi       1.3Gi       2.6Gi
+Swap:          1.0Gi       355Mi       668Mi
+./argocd/application-dev.yaml
+./base/deployment.yaml
+./base/kustomization.yaml
+./base/service.yaml
+./overlays/dev/kustomization.yaml
+./overlays/dev/replica-patch.yaml
+./overlays/prod/kustomization.yaml
+./overlays/prod/replica-patch.yaml
+## main...origin/main
+manu@Manasa:~/90-Days-of-DevOps/Week9/day60-gitops-argocd$
